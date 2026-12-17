@@ -94,11 +94,19 @@ jobs:
           BLOG_REPOSITORY: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
+          PREVIOUS_MANIFEST="${{ runner.temp }}/previous-build.json"
+          rm -f "$PREVIOUS_MANIFEST"
+          if [ -f "${{ github.workspace }}/docs/build.json" ]; then
+            cp -a "${{ github.workspace }}/docs/build.json" "$PREVIOUS_MANIFEST"
+          fi
           cp -r ./* .gmeek/
           cd .gmeek
           python Gmeek.py "$GH_TOKEN" "$BLOG_REPOSITORY" --issue_number "$ISSUE_NUMBER"
           rm -rf "${{ github.workspace }}/docs" "${{ github.workspace }}/backup"
           cp -a docs "${{ github.workspace }}/docs"
+          if [ ! -f "${{ github.workspace }}/docs/build.json" ] && [ -f "$PREVIOUS_MANIFEST" ]; then
+            cp -a "$PREVIOUS_MANIFEST" "${{ github.workspace }}/docs/build.json"
+          fi
           cp -a backup "${{ github.workspace }}/backup"
           cp blogBase.json "${{ github.workspace }}/blogBase.json"
 

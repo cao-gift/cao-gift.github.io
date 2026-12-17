@@ -91,11 +91,26 @@ if (process.argv.includes('--write')) {
     if (!/^[a-f0-9]{40}$/.test(generatorRevision)) throw new Error('Pin GMEEK_VERSION to a verified generator commit SHA.');
     if (generatorRevision !== config.GMEEK_VERSION) throw new Error('Generator checkout differs from pinned GMEEK_VERSION.');
     const manifest = { schemaVersion: 1, buildId, sourceRevision, generatorRevision, sourceDigest, hashMode: 'sha256-text-lf', files };
-    const previous = JSON.parse(await readFile(manifestPath, 'utf8').catch(() => 'null'));
+    let previousRaw = await readFile(manifestPath, 'utf8').catch(() => null);
+    let restoredFromGit = false;
+    if (previousRaw === null) {
+        try {
+            previousRaw = execFileSync('git', ['show', 'HEAD:docs/build.json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+            restoredFromGit = true;
+        } catch {
+            previousRaw = null;
+        }
+    }
+    let previous = null;
+    if (previousRaw !== null) {
+        try { previous = JSON.parse(previousRaw); } catch { previous = null; }
+    }
     // Keep no-op builds from creating a new commit just for sourceRevision.
-    const unchanged = previous?.buildId === buildId && previous?.sourceDigest === sourceDigest
+    const unchanged = previous?.schemaVersion === 1 && previous?.hashMode === 'sha256-text-lf'
+        && previous?.buildId === buildId && previous?.sourceDigest === sourceDigest
         && previous?.generatorRevision === generatorRevision && JSON.stringify(previous.files) === JSON.stringify(files);
     if (!unchanged) await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+    else if (restoredFromGit) await writeFile(manifestPath, previousRaw);
 } else {
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8').catch(() => { throw new Error('No build.json: wait for the Gmeek build commit before deploying.'); }));
     if (manifest.sourceDigest !== sourceDigest || manifest.generatorRevision !== config.GMEEK_VERSION) {
