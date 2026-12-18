@@ -2,7 +2,7 @@
   "title": "星源笔记",
   "subTitle": "一位热爱探索互联网的大学生",
   "avatarUrl": "/img/avatar.webp",
-  "GMEEK_VERSION": "f1bf56a6eaf1369160065d832ccf3995f56b25e6",
+  "GMEEK_VERSION": "2c4ffab2a8ec6e88c1ad4feb587ac7b3b516b0ca",
   "displayTitle": "CJW",
   "author": "CJW",
   "homeUrl": "https://blog.freeblock.cn",
@@ -18,7 +18,7 @@
     "#1f883d",
     "#A333D0"
   ],
-  "themeMode": "manual",
+  "themeMode": "fix",
   "dayTheme": "light_tritanopia",
   "nightTheme": "dark",
   "urlMode": "issue",
@@ -34,14 +34,15 @@
   "pwa": 1,
   "pwaRecentPosts": 0,
   "pwaAssets": [
-    "/plugins/ThemeRuntime.min.js?v=20261007-3"
+    "/plugins/theme.css?v=20261218-1",
+    "/plugins/ThemeRuntime.min.js?v=20261218-1"
   ],
   "pwaIcon": "/img/avatar.webp",
   "pwaIconSizes": "957x957",
-  "themeColor": "#0969da",
+  "themeColor": "#f8f4ec",
   "backgroundColor": "#ffffff",
   "bottomText": "❤️ 转载文章请注明出处，谢谢！❤️",
   "primerCSS": "<link href='/plugins/primer.css?v=20260717-1' rel='stylesheet' />",
-  "script": "<script src='/plugins/ArticleTOC.js?v=20261005-1'></script><script src='/plugins/lightbox.js?v=20260930-1'></script><script>document.querySelectorAll('a').forEach(anchor => {const img = anchor.querySelector('img');if (img && img.hasAttribute('data-canonical-src')) {const canonicalSrc = img.getAttribute('data-canonical-src');anchor.setAttribute('href', canonicalSrc);img.setAttribute('src', canonicalSrc);}});</script>",
-  "allHead": "<script src='/plugins/Theme.min.js?v=20261007-3'></script>"
+  "script": "<script src='/plugins/ArticleTOC.js?v=20261218-1'></script><script src='/plugins/lightbox.js?v=20260930-1'></script>",
+  "allHead": "<link href='/plugins/theme.css?v=20261218-1' rel='stylesheet' /><script src='/plugins/Theme.min.js?v=20261218-1'></script>"
 }

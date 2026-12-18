@@ -21,16 +21,16 @@ process.stdout.write(minifyResult.stdout);
 await mkdir(targetDir, { recursive: true });
 
 const files = (await readdir(sourceDir))
-    .filter((name) => name.endsWith('.js'))
+    .filter((name) => name.endsWith('.js') || name.endsWith('.css'))
     .sort((a, b) => a.localeCompare(b));
 
 if (!files.length) {
-    throw new Error(`没有找到插件 JS：${sourceDir}`);
+    throw new Error(`没有找到插件资源：${sourceDir}`);
 }
 
 // 清理 docs/plugins 中源目录已删除的陈旧插件，避免随构建继续分发
 const sourceSet = new Set(files);
-const existingTargets = (await readdir(targetDir)).filter((name) => name.endsWith('.js'));
+const existingTargets = (await readdir(targetDir)).filter((name) => name.endsWith('.js') || name.endsWith('.css'));
 for (const name of existingTargets) {
     if (!sourceSet.has(name)) {
         await rm(path.join(targetDir, name), { force: true });
@@ -55,7 +55,7 @@ function sha256(buffer) {
 for (const name of files) {
     const source = path.join(sourceDir, name);
     const target = path.join(targetDir, name);
-    checkSyntax(source);
+    if (name.endsWith('.js')) checkSyntax(source);
     await copyFile(source, target);
 
     const [sourceBytes, targetBytes] = await Promise.all([
@@ -67,4 +67,4 @@ for (const name of files) {
     }
 }
 
-console.log(`已检查并同步 ${files.length} 个插件 JS 到 docs/plugins。`);
+console.log(`已检查并同步 ${files.length} 个插件文件到 docs/plugins。`);

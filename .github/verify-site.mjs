@@ -74,7 +74,9 @@ const themeSource = await readFile(path.join(root, 'static', 'plugins', 'Theme.j
 const assetVersion = themeSource.match(/const assetVersion = '([^']+)'/)?.[1];
 if (!assetVersion) throw new Error('Theme.js is missing its assetVersion.');
 if (!String(config.allHead).includes(`/plugins/Theme.min.js?v=${assetVersion}`)) throw new Error('allHead Theme version differs from Theme.js assetVersion.');
+if (!String(config.allHead).includes(`/plugins/theme.css?v=${assetVersion}`)) throw new Error('allHead theme.css version differs from Theme.js assetVersion.');
 if (!(config.pwaAssets || []).includes(`/plugins/ThemeRuntime.min.js?v=${assetVersion}`)) throw new Error('PWA ThemeRuntime version differs from Theme.js assetVersion.');
+if (!(config.pwaAssets || []).includes(`/plugins/theme.css?v=${assetVersion}`)) throw new Error('PWA theme.css version differs from Theme.js assetVersion.');
 const sourceAssets = await inventory(path.join(root, 'static'));
 const files = await inventory(docs);
 delete files['build.json'];

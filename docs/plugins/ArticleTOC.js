@@ -34,36 +34,26 @@
         const style = document.createElement('style');
         style.id = 'article-toc-style';
         style.textContent = `
-            :root {
-                --toc-bg: rgba(237, 239, 233, 0.84);
-                --toc-border: #e1e4e8;
-                --toc-text: #24292e;
-                --toc-hover: #8ae9c4;
-                --toc-icon-bg: #fff;
-                --toc-icon-color: #ad6598;
-                --toc-icon-active-bg: #813c85;
-                --toc-icon-active-color: #fff;
-            }
-
             .toc {
                 position: fixed;
-                bottom: calc(60px + env(safe-area-inset-bottom));
-                right: calc(20px + env(safe-area-inset-right));
-                width: 250px;
-                max-width: calc(100vw - 40px - env(safe-area-inset-left) - env(safe-area-inset-right));
-                max-height: 70vh;
-                padding: 10px;
+                bottom: calc(74px + env(safe-area-inset-bottom));
+                right: calc(22px + env(safe-area-inset-right));
+                width: min(260px, calc(100vw - 44px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+                max-height: 68vh;
+                padding: 12px 10px;
                 overflow-y: auto;
                 z-index: 1000;
-                color: var(--toc-text);
-                background-color: var(--toc-bg);
-                border: 1px solid var(--toc-border);
-                border-radius: 8px;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                color: var(--site-ink, #182130);
+                background: rgba(255, 253, 249, 0.90);
+                border: 1px solid rgba(255, 255, 255, 0.92);
+                border-radius: 16px;
+                box-shadow: 0 18px 46px rgba(15, 23, 42, 0.16);
+                backdrop-filter: blur(18px) saturate(1.3);
+                -webkit-backdrop-filter: blur(18px) saturate(1.3);
                 opacity: 0;
                 visibility: hidden;
-                transform: translateY(20px) scale(0.9);
-                transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+                transform: translateY(14px) scale(0.96);
+                transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
                 overscroll-behavior: contain;
             }
 
@@ -73,77 +63,98 @@
                 transform: translateY(0) scale(1);
             }
 
-            .toc a {
-                display: block;
-                padding: 5px 0;
-                color: var(--toc-text);
-                font-size: 14px;
-                line-height: 1.5;
-                text-decoration: none;
-                border-bottom: 1px solid var(--toc-border);
-                border-radius: 8px;
-                transition: background-color 0.2s ease, padding-left 0.2s ease;
-            }
-
-            .toc a:last-child {
-                border-bottom: 0;
-            }
-
-            .toc a:hover,
-            .toc a.active-toc {
-                padding-left: 5px;
-                background-color: var(--toc-hover);
-            }
-
-            .toc a.active-toc {
+            .toc-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 2px 8px 9px;
+                margin-bottom: 6px;
+                border-bottom: 1px solid var(--site-line, rgba(24, 33, 48, 0.10));
+                color: var(--site-muted, #4b586e);
+                font-size: 12px;
                 font-weight: 700;
+                letter-spacing: 0.04em;
+            }
+
+            .toc a.toc-link {
+                position: relative;
+                display: block;
+                padding: 6px 10px;
+                margin: 2px 0;
+                color: var(--site-muted, #4b586e);
+                font-size: 13.5px;
+                line-height: 1.48;
+                text-decoration: none;
+                border-radius: 9px;
+                border-bottom: 0;
+                transition: background-color 0.16s ease, color 0.16s ease;
+            }
+
+            .toc a.toc-link:hover {
+                color: var(--site-ink-strong, #0f172a);
+                background: rgba(29, 107, 125, 0.08);
+            }
+
+            .toc a.toc-link.active-toc {
+                color: var(--site-accent, #1d6b7d);
+                background: rgba(29, 107, 125, 0.12);
+                font-weight: 680;
+            }
+
+            .toc a.toc-link.active-toc::before {
+                content: "";
+                position: absolute;
+                left: 3px;
+                top: 6px;
+                bottom: 6px;
+                width: 3px;
+                border-radius: 999px;
+                background: var(--site-accent, #1d6b7d);
             }
 
             .toc a:focus-visible {
-                outline: 2px solid var(--toc-icon-active-bg);
+                outline: 2px solid var(--site-accent, #1d6b7d);
                 outline-offset: 2px;
             }
 
             .toc-icon {
                 position: fixed;
-                bottom: calc(20px + env(safe-area-inset-bottom));
-                right: calc(20px + env(safe-area-inset-right));
+                bottom: calc(74px + env(safe-area-inset-bottom));
+                right: calc(22px + env(safe-area-inset-right));
                 z-index: 1001;
-                width: 40px;
-                height: 40px;
+                width: 42px;
+                height: 42px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 padding: 0;
-                color: var(--toc-icon-color);
+                color: var(--site-accent, #1d6b7d);
                 font: inherit;
-                font-size: 24px;
+                font-size: 18px;
                 line-height: 1;
-                background-color: var(--toc-icon-bg);
-                border: 2px solid var(--toc-icon-color);
+                background: rgba(255, 253, 249, 0.88);
+                border: 1px solid rgba(255, 255, 255, 0.90);
                 border-radius: 50%;
-                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+                box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+                backdrop-filter: blur(16px) saturate(1.25);
+                -webkit-backdrop-filter: blur(16px) saturate(1.25);
                 cursor: pointer;
                 user-select: none;
                 -webkit-tap-highlight-color: transparent;
-                transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+                transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
             }
 
-            .toc-icon:focus-visible {
-                outline: none;
-                box-shadow: 0 0 0 4px rgba(129, 60, 133, 0.2), 0 1px 3px rgba(0, 0, 0, 0.12);
-            }
-
-            .toc-icon:hover,
-            .toc-icon:active {
-                transform: scale(0.9);
+            .toc-icon:hover {
+                background: var(--site-accent, #1d6b7d);
+                color: #ffffff;
+                border-color: var(--site-accent, #1d6b7d);
+                transform: translateY(-2px);
             }
 
             .toc-icon.active {
-                color: var(--toc-icon-active-color);
-                background-color: var(--toc-icon-active-bg);
-                border-color: var(--toc-icon-active-bg);
-                transform: rotate(90deg);
+                color: #ffffff;
+                background: var(--site-accent, #1d6b7d);
+                border-color: var(--site-accent, #1d6b7d);
             }
 
             .article-reading-tools {
@@ -156,19 +167,51 @@
             }
 
             .toc-end {
-                padding: 10px !important;
-                font-weight: 700;
+                display: block;
+                margin-top: 8px;
+                padding: 7px 10px !important;
+                font-size: 12.5px;
+                font-weight: 650;
                 text-align: center;
-                background-color: #fff;
-                border: 1px solid var(--toc-border) !important;
-                border-radius: 8px;
+                color: var(--site-accent, #1d6b7d);
+                background: rgba(29, 107, 125, 0.08);
+                border: 1px solid rgba(29, 107, 125, 0.16) !important;
+                border-radius: 9px;
+                text-decoration: none;
                 opacity: 0;
                 visibility: hidden;
+                transition: opacity 0.18s ease, background-color 0.16s ease, color 0.16s ease;
+            }
+
+            .toc-end:hover {
+                background: var(--site-accent, #1d6b7d);
+                color: #ffffff;
             }
 
             .toc-end.is-visible {
                 opacity: 1;
                 visibility: visible;
+            }
+
+            /* 宽屏（>= 1360px）右侧常驻悬浮目录卡片，不遮挡 920px 正文外壳 */
+            @media (min-width: 1360px) {
+                .toc {
+                    top: 96px;
+                    bottom: auto;
+                    left: calc(50% + 480px);
+                    right: auto;
+                    width: min(232px, calc(50vw - 498px));
+                    max-height: calc(100vh - 150px);
+                    opacity: 1;
+                    visibility: visible;
+                    transform: none;
+                    background: rgba(255, 253, 249, 0.80);
+                    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+                }
+
+                .toc-icon {
+                    display: none !important;
+                }
             }
 
             @media (max-width: 720px) {
@@ -177,19 +220,19 @@
                     top: calc(8px + env(safe-area-inset-top));
                     z-index: 1001;
                     box-sizing: border-box;
-                    min-height: 44px;
+                    min-height: 42px;
                     display: flex;
                     align-items: center;
-                    gap: 9px;
-                    margin: 0 0 12px;
-                    padding: 6px 7px 6px 12px;
-                    color: var(--site-ink, #24292e);
-                    background: color-mix(in srgb, var(--site-panel-strong, rgba(255,255,255,.88)) 92%, transparent);
-                    border: 1px solid var(--site-line, #d0d7de);
+                    gap: 10px;
+                    margin: 0 0 14px;
+                    padding: 5px 6px 5px 12px;
+                    color: var(--site-ink, #182130);
+                    background: rgba(255, 253, 249, 0.90);
+                    border: 1px solid rgba(255, 255, 255, 0.90);
                     border-radius: 999px;
-                    box-shadow: 0 8px 24px rgba(8, 31, 42, 0.16);
-                    backdrop-filter: blur(14px) saturate(1.15);
-                    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+                    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+                    backdrop-filter: blur(14px) saturate(1.2);
+                    -webkit-backdrop-filter: blur(14px) saturate(1.2);
                     touch-action: manipulation;
                 }
 
@@ -199,7 +242,7 @@
                     display: block;
                     flex: 1 1 auto;
                     overflow: hidden;
-                    background: color-mix(in srgb, var(--site-muted, #57606a) 22%, transparent);
+                    background: rgba(24, 33, 48, 0.10);
                     border-radius: 999px;
                 }
 
@@ -207,7 +250,7 @@
                     width: 0;
                     height: 100%;
                     display: block;
-                    background: var(--site-accent, #256f82);
+                    background: linear-gradient(90deg, var(--site-accent, #1d6b7d), var(--site-accent-2, #c56b48));
                     border-radius: inherit;
                     transition: width 0.12s linear;
                 }
@@ -215,7 +258,7 @@
                 .reading-progress-value {
                     min-width: 3ch;
                     display: block;
-                    color: var(--site-muted, #57606a);
+                    color: var(--site-muted, #4b586e);
                     font-size: 12px;
                     font-variant-numeric: tabular-nums;
                     text-align: right;
@@ -223,20 +266,20 @@
 
                 .article-reading-tools .toc-icon {
                     position: static;
-                    flex: 0 0 36px;
-                    width: 36px !important;
-                    height: 36px !important;
+                    flex: 0 0 34px;
+                    width: 34px !important;
+                    height: 34px !important;
                     margin: 0;
-                    font-size: 20px;
+                    font-size: 16px;
                     box-shadow: none !important;
                 }
 
                 .toc {
-                    top: calc(62px + env(safe-area-inset-top));
+                    top: calc(58px + env(safe-area-inset-top));
                     right: calc(12px + env(safe-area-inset-right));
                     bottom: auto;
-                    width: min(320px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
-                    max-height: min(68vh, 560px);
+                    width: min(300px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+                    max-height: min(64vh, 520px);
                 }
             }
 
@@ -304,19 +347,28 @@
         ensureStyle();
         assignHeadingIds(headings);
 
+        const minLevel = Math.min.apply(Math, headings.map((h) => Number(h.tagName.slice(1))));
+
         const toc = document.createElement('nav');
         toc.className = 'toc';
         toc.id = 'articleTOC';
+        toc.setAttribute('data-outside-shell', '1');
         toc.setAttribute('aria-label', '文章目录');
-        toc.setAttribute('aria-hidden', 'true');
+
+        const header = document.createElement('div');
+        header.className = 'toc-header';
+        header.innerHTML = '<span>目录导航</span><span class="toc-progress-label">0%</span>';
+        const desktopProgressLabel = header.querySelector('.toc-progress-label');
+        toc.appendChild(header);
 
         const links = headings.map((heading) => {
             const link = document.createElement('a');
+            const depth = Math.max(0, Number(heading.tagName.slice(1)) - minLevel);
             link.href = `#${heading.id}`;
             link.textContent = heading.textContent;
             link.dataset.id = heading.id;
             link.className = 'toc-link';
-            link.style.paddingLeft = `${(Number(heading.tagName.slice(1)) - 1) * 10}px`;
+            link.style.paddingLeft = `${12 + depth * 12}px`;
             toc.appendChild(link);
             return link;
         });
@@ -324,7 +376,7 @@
         const backToTop = document.createElement('a');
         backToTop.className = 'toc-end';
         backToTop.href = '#top';
-        backToTop.textContent = '返回顶部';
+        backToTop.textContent = '↑ 返回顶部';
         backToTop.addEventListener('click', function (event) {
             event.preventDefault();
             window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
@@ -340,6 +392,7 @@
         tocButton.setAttribute('aria-expanded', 'false');
         tocButton.title = '文章目录';
         tocButton.textContent = '☰';
+
         const readingTools = document.createElement('div');
         readingTools.className = 'article-reading-tools';
         readingTools.setAttribute('aria-label', '文章阅读工具');
@@ -355,19 +408,25 @@
         content.parentNode.insertBefore(readingTools, content);
 
         const mobileLayout = window.matchMedia('(max-width: 720px)');
-        function placeTOCButton() {
+        const wideLayout = window.matchMedia('(min-width: 1360px)');
+
+        function syncLayoutState() {
             if (mobileLayout.matches) {
                 if (tocButton.parentNode !== readingTools) readingTools.appendChild(tocButton);
             } else if (tocButton.parentNode !== document.body) {
                 document.body.appendChild(tocButton);
             }
+            if (wideLayout.matches) {
+                toc.setAttribute('aria-hidden', 'false');
+            } else {
+                toc.setAttribute('aria-hidden', toc.classList.contains('show') ? 'false' : 'true');
+            }
         }
-        placeTOCButton();
-        if (mobileLayout.addEventListener) {
-            mobileLayout.addEventListener('change', placeTOCButton);
-        } else if (mobileLayout.addListener) {
-            mobileLayout.addListener(placeTOCButton);
-        }
+        syncLayoutState();
+        [mobileLayout, wideLayout].forEach((mq) => {
+            if (mq.addEventListener) mq.addEventListener('change', syncLayoutState);
+            else if (mq.addListener) mq.addListener(syncLayoutState);
+        });
 
         let headingPositions = [];
         let activeIndex = -1;
@@ -376,16 +435,16 @@
 
         function setTOCOpen(open) {
             toc.classList.toggle('show', open);
-            toc.setAttribute('aria-hidden', open ? 'false' : 'true');
+            toc.setAttribute('aria-hidden', (open || wideLayout.matches) ? 'false' : 'true');
             tocButton.classList.toggle('active', open);
-            tocButton.textContent = open ? '✖' : '☰';
+            tocButton.textContent = open ? '✕' : '☰';
             tocButton.setAttribute('aria-expanded', open ? 'true' : 'false');
             tocButton.setAttribute('aria-label', open ? '收起文章目录' : '展开文章目录');
         }
 
         links.forEach((link) => {
             link.addEventListener('click', function () {
-                setTOCOpen(false);
+                if (!wideLayout.matches) setTOCOpen(false);
             });
         });
 
@@ -425,13 +484,14 @@
 
         function updateScrollState() {
             const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-            backToTop.classList.toggle('is-visible', scrollTop > 20);
-            setActiveIndex(findActiveIndex(scrollTop + 24));
+            backToTop.classList.toggle('is-visible', scrollTop > 180);
+            setActiveIndex(findActiveIndex(scrollTop + 32));
             const contentTop = content.getBoundingClientRect().top + scrollTop;
             const readableDistance = Math.max(1, content.scrollHeight - window.innerHeight * 0.58);
             const percent = Math.max(0, Math.min(100, Math.round(((scrollTop - contentTop) / readableDistance) * 100)));
             progressBar.style.width = `${percent}%`;
             progressValue.textContent = `${percent}%`;
+            if (desktopProgressLabel) desktopProgressLabel.textContent = `${percent}%`;
         }
 
         function measureHeadings() {
@@ -455,13 +515,13 @@
         });
 
         document.addEventListener('click', function (event) {
-            if (!toc.classList.contains('show')) return;
+            if (wideLayout.matches || !toc.classList.contains('show')) return;
             if (toc.contains(event.target) || tocButton.contains(event.target)) return;
             setTOCOpen(false);
         });
 
         document.addEventListener('keydown', function (event) {
-            if (event.key !== 'Escape' || !toc.classList.contains('show')) return;
+            if (event.key !== 'Escape' || wideLayout.matches || !toc.classList.contains('show')) return;
             setTOCOpen(false);
             tocButton.focus();
         });
@@ -489,7 +549,6 @@
         }
 
         measureHeadings();
-        // 就绪标志放到 DOM 构建完成之后，避免其他脚本过早认为目录可用
         window.__siteArticleTOCReady = true;
     }
 
