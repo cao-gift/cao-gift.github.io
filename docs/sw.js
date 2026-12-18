@@ -1,4 +1,4 @@
-const SHELL_CACHE_NAME = "gmeek-5afe56483bb3";
+const SHELL_CACHE_NAME = "gmeek-104319282dbd";
 const RUNTIME_CACHE_NAME = SHELL_CACHE_NAME + '-runtime';
 const CACHE_PREFIX = 'gmeek-';
 const RUNTIME_CACHE_LIMIT = 60;
