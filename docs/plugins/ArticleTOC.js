@@ -304,9 +304,9 @@
                 .toc,
                 .toc-icon,
                 .article-reading-tools {
-                    backdrop-filter: none !important;
-                    -webkit-backdrop-filter: none !important;
-                    background: #fffdf9 !important;
+                    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+                    backdrop-filter: blur(14px) saturate(1.2);
+                    background: rgba(255, 253, 249, 0.84) !important;
                 }
             }
         `;

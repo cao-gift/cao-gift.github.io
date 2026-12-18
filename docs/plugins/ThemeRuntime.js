@@ -7,7 +7,7 @@
 
         const root = document.documentElement;
         const siteConfig = window.SiteRuntimeConfig || {};
-        const assetVersion = siteConfig.assetVersion || '20261218-2';
+        const assetVersion = siteConfig.assetVersion || '20261218-3';
         const pathname = window.location.pathname || '/';
 
         root.setAttribute('data-color-mode', 'light');
