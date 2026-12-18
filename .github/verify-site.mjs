@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const docs = path.join(root, 'docs');
 const config = JSON.parse(await readFile(path.join(root, 'config.json'), 'utf8'));
-const textual = /\.(?:html|js|mjs|css|json|webmanifest|xml|txt|yml|yaml)$/i;
+const textual = /\.(?:html|js|mjs|css|json|webmanifest|xml|svg|txt|yml|yaml)$/i;
 async function digest(filename) {
     const bytes = await readFile(filename);
     const value = textual.test(filename) ? bytes.toString('utf8').replace(/\r\n/g, '\n') : bytes;
