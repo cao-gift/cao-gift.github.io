@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "buildId": "5675a0486c3fd7b0b46d",
-  "sourceRevision": "cb3e5673aa15ba37b589bc7fc9e3d4e2ab2a24da",
+  "buildId": "0af4fcdeda2e0a084140",
+  "sourceRevision": "db9455d9074e889e8b2ea1615c4ed718d63465ff",
   "generatorRevision": "b5b6c498d48929908afa725b439407ae966cee48",
-  "sourceDigest": "2103631094748f02f07a3fdb569cbda9a3f0a34701179462b57fa46276e1da3c",
+  "sourceDigest": "f851ab22e0471527c7b5365e755153acdb85d934ab1445401a82c037c6f84740",
   "hashMode": "sha256-text-lf",
   "files": {
     "404.html": "0b99b18f8bae8195f40bbb0553077e98c403f02d54d2ed9ae4b5250d2d8ba197",
@@ -71,12 +71,12 @@
     "rss.xml": "fee8c6d2a63c704e739c626100af2e61455e64ec08babc92e6e2d2d873b22ea5",
     "sitemap.xml": "8a0ec8aeb36acf93f88d53d48cf372343998b32329f8e6a829ff97b7c6764600",
     "staticwebapp.config.json": "26ca119c8630d363dce89dedd4bf955c1a615dea11d4a83043dcbe3bc4df9e15",
-    "sw.js": "8631ef844efcc1e16ccd0f958da7925b9ec179baeddd9cd8136b9fe961138309",
+    "sw.js": "0905e47d4412b7f3baacc87941d50193f08f808972ca09123d9184fde616b37c",
     "tag.html": "0537678b04e191605f764c7e36cd2c5d85eab4e20f84c7bc12c76e9533548a55",
     "tag/建站.html": "eceb919f8aebf9fa3286862eb775ea4f8196d85a0b487e13c23f24ce7189c25b",
     "tag/知识.html": "b90c17bc3db464d272e3d9da86f01146c167d223a7fd6de8f2c07b868f004a1a",
     "tag/记录.html": "7602380afc8a358c46b4fe4163ddbe8e327218b61db58076259cebc633ba578d",
     "tag/驾考.html": "31eef096891064f5f05a0469ddab7e4bf6f32beb6d1009f56af19640afef7d7f",
-    "verify-release.mjs": "82642ed4cae8d28f6721ac97e0684aa30dea84d3b049ab6ce4fa1b3ac6f0a804"
+    "verify-release.mjs": "06cbed3daa472590ea62e29107e72c3fe9b1fdf23c33f3165a0313426e4b580d"
   }
 }

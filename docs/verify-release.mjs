@@ -17,7 +17,7 @@ const required = ['index.html', 'about.html', 'link.html', 'tag.html', 'archive.
 for (const relative of required) {
     if (!Object.hasOwn(manifest.files, relative)) throw new Error(`Required release file is missing: ${relative}`);
 }
-const textual = /\.(?:html|js|mjs|css|json|webmanifest|xml|txt|yml|yaml)$/i;
+const textual = /\.(?:html|js|mjs|css|json|webmanifest|xml|svg|txt|yml|yaml)$/i;
 // Hosting tools may create their own metadata in the build directory. Validate
 // the exact files produced by Gmeek, independently of that build-time metadata.
 for (const [relative, expected] of Object.entries(manifest.files)) {
