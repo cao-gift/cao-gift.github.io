@@ -1,2 +1,798 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>星源笔记</title><link>https://blog.freeblock.cn</link><description>一位热爱探索互联网的大学生</description><copyright>星源笔记</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://blog.freeblock.cn/img/avatar.webp</url><title>avatar</title><link>https://blog.freeblock.cn</link></image><lastBuildDate>Fri, 18 Dec 2026 05:37:31 +0000</lastBuildDate><managingEditor>星源笔记</managingEditor><ttl>60</ttl><webMaster>星源笔记</webMaster><item><title>Gmeek博客静态托管平台部署</title><link>https://blog.freeblock.cn/post/36.html</link><description>备案域名建议部署到EdgeOne Pages（选择全球加速区，有中国大陆节点），未备案域名优先选择Netlify或者Vercel。</description><guid isPermaLink="true">https://blog.freeblock.cn/post/36.html</guid><pubDate>Thu, 31 Jul 2025 06:15:50 +0000</pubDate></item><item><title>windows电脑的免费5%性能提升</title><link>https://blog.freeblock.cn/post/35.html</link><description>原理： 关闭VBS，大部分新windows电脑都是跑在hyperv虚拟机上的，但是如果关闭了其实可以提升性能，理论上性能低一些的设备效果更显著 应微软要求，笔记本预装Win11 镜像出货的机型会默认打开“Virtualization-based Security（VBS）基于虚拟化的安全性”（以下简称VBS）功能，此功能打开可能会导致部分游戏性能下降卡顿等情况。</description><guid isPermaLink="true">https://blog.freeblock.cn/post/35.html</guid><pubDate>Wed, 30 Jul 2025 04:24:48 +0000</pubDate></item><item><title>驾考科目一笔记【图片，推荐】</title><link>https://blog.freeblock.cn/post/20.html</link><description>第一节 ① 扣分 ------ 03:20 一分关键词 06:53 三分关键词 09:47 六分关键词 12:32 九分关键词 14:59 十二分关键词 17:04 号牌扣分3 9 12 18:39 9中超速扣分 22:14 7中超远扣分总结 25:03 货车超载1 3 6 ② 罚款 ------ 25:31 200元以下找车相关 27:53 20到200元罚款关键词 31:21 200到500元罚款关键词 32:30 200到2000元罚款关键词 34:37 500到200</description><guid isPermaLink="true">https://blog.freeblock.cn/post/20.html</guid><pubDate>Sun, 28 Jul 2024 11:05:45 +0000</pubDate></item><item><title>Markdown介绍及基本语法</title><link>https://blog.freeblock.cn/post/18.html</link><description>Markdown 是一种轻量级标记语言，它允许人们使用易读易写的纯文本格式编写文档，然后转换成结构化的HTML代码。</description><guid isPermaLink="true">https://blog.freeblock.cn/post/18.html</guid><pubDate>Tue, 16 Jul 2024 08:26:27 +0000</pubDate></item><item><title>世界，你好</title><link>https://blog.freeblock.cn/post/4.html</link><description>世界，你好。</description><guid isPermaLink="true">https://blog.freeblock.cn/post/4.html</guid><pubDate>Sun, 23 Jun 2024 08:16:44 +0000</pubDate></item><item><title>关于</title><link>https://blog.freeblock.cn/about.html</link><description>星源笔记始建于 2018 年秋，由 GitHub Issues 驱动、Gmeek 静态构建，并通过 EdgeOne Pages 等多节点自动部署。</description><guid isPermaLink="true">https://blog.freeblock.cn/about.html</guid><pubDate>Fri, 21 Jun 2024 13:23:54 +0000</pubDate></item><item><title>友情链接</title><link>https://blog.freeblock.cn/link.html</link><description>这里记录了一些有趣的链接。</description><guid isPermaLink="true">https://blog.freeblock.cn/link.html</guid><pubDate>Fri, 21 Jun 2024 13:23:21 +0000</pubDate></item></channel></rss>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>星源笔记</title><link>https://blog.freeblock.cn</link><description>一位热爱探索互联网的大学生</description><copyright>星源笔记</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://blog.freeblock.cn/img/avatar.webp</url><title>avatar</title><link>https://blog.freeblock.cn</link></image><lastBuildDate>Fri, 18 Dec 2026 05:44:14 +0000</lastBuildDate><managingEditor>星源笔记</managingEditor><ttl>60</ttl><webMaster>星源笔记</webMaster><item><title>Gmeek博客静态托管平台部署</title><link>https://blog.freeblock.cn/post/36.html</link><description>&lt;p&gt;备案域名建议部署到EdgeOne Pages（选择全球加速区，有中国大陆节点），未备案域名优先选择Netlify或者Vercel。&lt;/p&gt;
+&lt;h2 id="部署到edgeone-pages"&gt;部署到EdgeOne Pages&lt;a class="heading-anchor" href="#部署到edgeone-pages" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;h3 id="1打开edgeone-pages"&gt;1.打开EdgeOne Pages&lt;a class="heading-anchor" href="#1打开edgeone-pages" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;打开&lt;a href="https://console.cloud.tencent.com/edgeone/pages" rel="nofollow"&gt;网址&lt;/a&gt;，登录腾讯云账号&lt;/p&gt;
+&lt;h4 id="2部署项目"&gt;2.部署项目&lt;a class="heading-anchor" href="#2部署项目" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h4&gt;
+&lt;p&gt;点击导入项目，授权GitHub账号&lt;/p&gt;
+&lt;figure class="post-figure"&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141004703.png"&gt;&lt;img src="https://t.freeblock.cn/2025/07/31/20250731141004703.png" alt="1" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141004703.png" style="max-width: 100%;" loading="eager" decoding="async" fetchpriority="high"&gt;&lt;/a&gt;&lt;figcaption class="post-figcaption"&gt;1&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141014767.jpg"&gt;&lt;img src="https://t.freeblock.cn/2025/07/31/20250731141014767.jpg" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141014767.jpg" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;找到自己的博客仓库，备案域名可选择全球加速区（含中国大陆）&lt;/p&gt;
+&lt;figure class="post-figure"&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141022054.png"&gt;&lt;img src="https://t.freeblock.cn/2025/07/31/20250731141022054.png" alt="2" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141022054.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;figcaption class="post-figcaption"&gt;2&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;根目录填写**./docs** 然后点击开始部署。平台就开始构建部署了。稍等一会即提示部署成功！&lt;/p&gt;
+&lt;figure class="post-figure"&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141026273.png"&gt;&lt;img src="https://t.freeblock.cn/2025/07/31/20250731141026273.png" alt="3" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141026273.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;figcaption class="post-figcaption"&gt;3&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141212063.jpg"&gt;&lt;img src="https://t.freeblock.cn/2025/07/31/20250731141212063.jpg" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141212063.jpg" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h4 id="绑定域名"&gt;绑定域名&lt;a class="heading-anchor" href="#绑定域名" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h4&gt;
+&lt;p&gt;1.点击【自定义域名】，填写要绑定的域名，点击【下一步】&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141033343.jpg"&gt;&lt;img src="https://t.freeblock.cn/2025/07/31/20250731141033343.jpg" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141033343.jpg" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;2.页面给出域名解析的记录信息，按提示完成解析即可！&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141040547.jpg"&gt;&lt;img src="https://t.freeblock.cn/2025/07/31/20250731141040547.jpg" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141040547.jpg" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="部署到vercel"&gt;部署到Vercel&lt;a class="heading-anchor" href="#部署到vercel" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;h4 id="准备账号"&gt;准备账号&lt;a class="heading-anchor" href="#准备账号" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h4&gt;
+&lt;p&gt;注册登陆&lt;a href="https://vercel.com/" rel="nofollow"&gt;Vercel&lt;/a&gt; ，这里推荐选择Github账号登录。&lt;/p&gt;
+&lt;figure class="post-figure"&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/10/01/20251001215701513.webp"&gt;&lt;img src="https://t.freeblock.cn/2025/10/01/20251001215701513.webp" alt="Untitled" data-canonical-src="https://t.freeblock.cn/2025/10/01/20251001215701513.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;figcaption class="post-figcaption"&gt;Untitled&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h4 id="导入仓库"&gt;导入仓库&lt;a class="heading-anchor" href="#导入仓库" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h4&gt;
+&lt;p&gt;点击&lt;a href="https://vercel.com/new" rel="nofollow"&gt;链接&lt;/a&gt;创建新项目&lt;br&gt;
+在代码仓库列表中选择导入博客仓库&lt;/p&gt;
+&lt;figure class="post-figure"&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141055422.png"&gt;&lt;img src="https://t.freeblock.cn/2025/07/31/20250731141055422.png" alt="QQ20250731-134919" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141055422.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;figcaption class="post-figcaption"&gt;QQ20250731-134919&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;Root Directory配置如图&lt;/p&gt;
+&lt;figure class="post-figure"&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141312400.png"&gt;&lt;img src="https://t.freeblock.cn/2025/07/31/20250731141312400.png" alt="8png" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141312400.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;figcaption class="post-figcaption"&gt;8png&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class="post-figure"&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141102846.png"&gt;&lt;img src="https://t.freeblock.cn/2025/07/31/20250731141102846.png" alt="9" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141102846.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;figcaption class="post-figcaption"&gt;9&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h4 id="自定义域名"&gt;自定义域名&lt;a class="heading-anchor" href="#自定义域名" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h4&gt;
+&lt;p&gt;在Vercel控制面板中找到&lt;code class="notranslate"&gt;Setting&lt;/code&gt;→&lt;code class="notranslate"&gt;Domains&lt;/code&gt;→&lt;code class="notranslate"&gt;Add&lt;/code&gt;，在这里可以指定当前项目的绑定域名，一个项目可以绑定多个域名。&lt;/p&gt;
+&lt;figure class="post-figure"&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/10/01/20251001214409924.webp"&gt;&lt;img src="https://t.freeblock.cn/2025/10/01/20251001214409924.webp" alt="Untitled (1)" data-canonical-src="https://t.freeblock.cn/2025/10/01/20251001214409924.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;figcaption class="post-figcaption"&gt;Untitled (1)&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;输入域名,并Add之后，如果看到下图中的提示（Invalid Configuration）👇, 说明域名已经添加，但需要根据提示添加CNAME或Nameserver的方式激活它，图中所示是要在域名后台添加一条CNAME类型的解析，参数名&lt;code class="notranslate"&gt;hexo&lt;/code&gt;，值为&lt;code class="notranslate"&gt;cname.vercel-dns.com&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/10/01/20251001214205286.webp"&gt;&lt;img src="https://t.freeblock.cn/2025/10/01/20251001214205286.webp" alt="img" data-canonical-src="https://t.freeblock.cn/2025/10/01/20251001214205286.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这里推荐使用CNAME绑定。请按文档后续步骤配置对应的Cname解析。&lt;/p&gt;
+&lt;h4 id="vercel域名加速"&gt;Vercel域名加速&lt;a class="heading-anchor" href="#vercel域名加速" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h4&gt;
+&lt;p&gt;vercel.app因为被大量使用，自然而然被墙掉了，不过好在 Vercel 官方提供了单独的 IP 和 CNAME 地址给大家，对于国内的用户来说，配置一下单独的解析，依然可以享受 Vercel 提供的服务。&lt;/p&gt;
+&lt;p&gt;将上述步骤中用到的 ip和 cname地址替换成以下内容即可：&lt;/p&gt;
+&lt;p&gt;A记录地址：&lt;code class="notranslate"&gt;76.223.126.88&lt;/code&gt; 或 &lt;code class="notranslate"&gt;76.76.21.98&lt;/code&gt; 等&lt;/p&gt;
+&lt;p&gt;CNAME 记录地址：&lt;code class="notranslate"&gt;cname-china.vercel-dns.com&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;当然，想省事还有另外的解决方案，例如国人开放的CDN项目：&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://xingpingcn.top/enhanced-faas-in-cn.html" rel="nofollow"&gt;提升部署在cloudflare、vercel或netlify的网站在中国国内的访问速度和稳定性&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="部署到netlify或者cloudflare-pages"&gt;部署到netlify或者cloudflare Pages&lt;a class="heading-anchor" href="#部署到netlify或者cloudflare-pages" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;方法大同小异，只需把根目录换成***./docs***即可&lt;/p&gt;</description><content:encoded><![CDATA[<p>备案域名建议部署到EdgeOne Pages（选择全球加速区，有中国大陆节点），未备案域名优先选择Netlify或者Vercel。</p>
+<h2 id="部署到edgeone-pages">部署到EdgeOne Pages<a class="heading-anchor" href="#部署到edgeone-pages" aria-label="链接到此章节"></a></h2>
+<h3 id="1打开edgeone-pages">1.打开EdgeOne Pages<a class="heading-anchor" href="#1打开edgeone-pages" aria-label="链接到此章节"></a></h3>
+<p>打开<a href="https://console.cloud.tencent.com/edgeone/pages" rel="nofollow">网址</a>，登录腾讯云账号</p>
+<h4 id="2部署项目">2.部署项目<a class="heading-anchor" href="#2部署项目" aria-label="链接到此章节"></a></h4>
+<p>点击导入项目，授权GitHub账号</p>
+<figure class="post-figure"><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141004703.png"><img src="https://t.freeblock.cn/2025/07/31/20250731141004703.png" alt="1" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141004703.png" style="max-width: 100%;" loading="eager" decoding="async" fetchpriority="high"></a><figcaption class="post-figcaption">1</figcaption></figure>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141014767.jpg"><img src="https://t.freeblock.cn/2025/07/31/20250731141014767.jpg" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141014767.jpg" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p>找到自己的博客仓库，备案域名可选择全球加速区（含中国大陆）</p>
+<figure class="post-figure"><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141022054.png"><img src="https://t.freeblock.cn/2025/07/31/20250731141022054.png" alt="2" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141022054.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a><figcaption class="post-figcaption">2</figcaption></figure>
+<p>根目录填写**./docs** 然后点击开始部署。平台就开始构建部署了。稍等一会即提示部署成功！</p>
+<figure class="post-figure"><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141026273.png"><img src="https://t.freeblock.cn/2025/07/31/20250731141026273.png" alt="3" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141026273.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a><figcaption class="post-figcaption">3</figcaption></figure>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141212063.jpg"><img src="https://t.freeblock.cn/2025/07/31/20250731141212063.jpg" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141212063.jpg" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h4 id="绑定域名">绑定域名<a class="heading-anchor" href="#绑定域名" aria-label="链接到此章节"></a></h4>
+<p>1.点击【自定义域名】，填写要绑定的域名，点击【下一步】</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141033343.jpg"><img src="https://t.freeblock.cn/2025/07/31/20250731141033343.jpg" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141033343.jpg" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p>2.页面给出域名解析的记录信息，按提示完成解析即可！</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141040547.jpg"><img src="https://t.freeblock.cn/2025/07/31/20250731141040547.jpg" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141040547.jpg" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="部署到vercel">部署到Vercel<a class="heading-anchor" href="#部署到vercel" aria-label="链接到此章节"></a></h3>
+<h4 id="准备账号">准备账号<a class="heading-anchor" href="#准备账号" aria-label="链接到此章节"></a></h4>
+<p>注册登陆<a href="https://vercel.com/" rel="nofollow">Vercel</a> ，这里推荐选择Github账号登录。</p>
+<figure class="post-figure"><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/10/01/20251001215701513.webp"><img src="https://t.freeblock.cn/2025/10/01/20251001215701513.webp" alt="Untitled" data-canonical-src="https://t.freeblock.cn/2025/10/01/20251001215701513.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a><figcaption class="post-figcaption">Untitled</figcaption></figure>
+<h4 id="导入仓库">导入仓库<a class="heading-anchor" href="#导入仓库" aria-label="链接到此章节"></a></h4>
+<p>点击<a href="https://vercel.com/new" rel="nofollow">链接</a>创建新项目<br>
+在代码仓库列表中选择导入博客仓库</p>
+<figure class="post-figure"><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141055422.png"><img src="https://t.freeblock.cn/2025/07/31/20250731141055422.png" alt="QQ20250731-134919" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141055422.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a><figcaption class="post-figcaption">QQ20250731-134919</figcaption></figure>
+<p>Root Directory配置如图</p>
+<figure class="post-figure"><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141312400.png"><img src="https://t.freeblock.cn/2025/07/31/20250731141312400.png" alt="8png" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141312400.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a><figcaption class="post-figcaption">8png</figcaption></figure>
+<figure class="post-figure"><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/31/20250731141102846.png"><img src="https://t.freeblock.cn/2025/07/31/20250731141102846.png" alt="9" data-canonical-src="https://t.freeblock.cn/2025/07/31/20250731141102846.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a><figcaption class="post-figcaption">9</figcaption></figure>
+<h4 id="自定义域名">自定义域名<a class="heading-anchor" href="#自定义域名" aria-label="链接到此章节"></a></h4>
+<p>在Vercel控制面板中找到<code class="notranslate">Setting</code>→<code class="notranslate">Domains</code>→<code class="notranslate">Add</code>，在这里可以指定当前项目的绑定域名，一个项目可以绑定多个域名。</p>
+<figure class="post-figure"><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/10/01/20251001214409924.webp"><img src="https://t.freeblock.cn/2025/10/01/20251001214409924.webp" alt="Untitled (1)" data-canonical-src="https://t.freeblock.cn/2025/10/01/20251001214409924.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a><figcaption class="post-figcaption">Untitled (1)</figcaption></figure>
+<p>输入域名,并Add之后，如果看到下图中的提示（Invalid Configuration）👇, 说明域名已经添加，但需要根据提示添加CNAME或Nameserver的方式激活它，图中所示是要在域名后台添加一条CNAME类型的解析，参数名<code class="notranslate">hexo</code>，值为<code class="notranslate">cname.vercel-dns.com</code>。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/10/01/20251001214205286.webp"><img src="https://t.freeblock.cn/2025/10/01/20251001214205286.webp" alt="img" data-canonical-src="https://t.freeblock.cn/2025/10/01/20251001214205286.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p>这里推荐使用CNAME绑定。请按文档后续步骤配置对应的Cname解析。</p>
+<h4 id="vercel域名加速">Vercel域名加速<a class="heading-anchor" href="#vercel域名加速" aria-label="链接到此章节"></a></h4>
+<p>vercel.app因为被大量使用，自然而然被墙掉了，不过好在 Vercel 官方提供了单独的 IP 和 CNAME 地址给大家，对于国内的用户来说，配置一下单独的解析，依然可以享受 Vercel 提供的服务。</p>
+<p>将上述步骤中用到的 ip和 cname地址替换成以下内容即可：</p>
+<p>A记录地址：<code class="notranslate">76.223.126.88</code> 或 <code class="notranslate">76.76.21.98</code> 等</p>
+<p>CNAME 记录地址：<code class="notranslate">cname-china.vercel-dns.com</code></p>
+<p>当然，想省事还有另外的解决方案，例如国人开放的CDN项目：</p>
+<p><a href="https://xingpingcn.top/enhanced-faas-in-cn.html" rel="nofollow">提升部署在cloudflare、vercel或netlify的网站在中国国内的访问速度和稳定性</a></p>
+<h3 id="部署到netlify或者cloudflare-pages">部署到netlify或者cloudflare Pages<a class="heading-anchor" href="#部署到netlify或者cloudflare-pages" aria-label="链接到此章节"></a></h3>
+<p>方法大同小异，只需把根目录换成***./docs***即可</p>]]></content:encoded><guid isPermaLink="true">https://blog.freeblock.cn/post/36.html</guid><pubDate>Thu, 31 Jul 2025 06:15:50 +0000</pubDate></item><item><title>windows电脑的免费5%性能提升</title><link>https://blog.freeblock.cn/post/35.html</link><description>&lt;h2 id="原理"&gt;原理：&lt;a class="heading-anchor" href="#原理" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;关闭VBS，大部分新windows电脑都是跑在hyperv虚拟机上的，但是如果关闭了其实可以提升性能，理论上性能低一些的设备效果更显著&lt;/p&gt;
+&lt;p&gt;应微软要求，笔记本预装Win11 镜像出货的机型会默认打开“Virtualization-based Security（VBS）基于虚拟化的安全性”（以下简称VBS）功能，此功能打开可能会导致部分游戏性能下降卡顿等情况。有关VBS的介绍，详情请参考: &lt;a href="https://learn.microsoft.com/zh-cn/windows-hardware/design/device-experiences/oem-vbs?view=windows-11" rel="nofollow"&gt;https://learn.microsoft.com/zh-cn/windows-hardware/design/device-experiences/oem-vbs?view=windows-11&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="检测方法"&gt;检测方法：&lt;a class="heading-anchor" href="#检测方法" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;参考下面方法查看该功能是否打开(注意，并非所有机型支持VBS，是否已开启功能以下面查询结果为准)&lt;br&gt;
+Win键+R调出运行窗口，输入msinfo32&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/30/20250730111943347.png"&gt;&lt;img src="https://t.freeblock.cn/2025/07/30/20250730111943347.png" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/30/20250730111943347.png" style="max-width: 100%;" loading="eager" decoding="async" fetchpriority="high"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;然后找到基于虚拟化的安全性（Virtualization based security）值为“正在运行（running）”表示该功能已打开， “未启用”表示该功能已关闭）。&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/30/20250730112002341.png"&gt;&lt;img src="https://t.freeblock.cn/2025/07/30/20250730112002341.png" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/30/20250730112002341.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="关闭vbs解决方案"&gt;关闭VBS解决方案：&lt;a class="heading-anchor" href="#关闭vbs解决方案" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;1.点击下载压缩包&lt;a href="https://consumer-tkbdownload.huawei.com/ctkbfm/servlet/download/downloadServlet/H4sIAAAAAAAAAD2PzU7DMBCE38Xngtb2-mc5YTeNygVxKA_gJA61FJLKTUAU8e44KOI4szP6dr7Zco359HWJ7IFxtmPd9DluUhbZpyE-h_dVztM03OeQN_clzOfiNtFo0ZlAvW1QG2qUBOwFomkjtFKXdJNuT12JHt3j7XzXjlxZJYxaT22OYU7TeEorgmsgLHXgALBj1_Q2hnnJK1wbd7Ag0IBEJwjAIdZkPAkSXBiypNFjhft6b1WtNQgnta-855XjJF1hfYQhda__a-e8xL_ftrVHx35-AebenPsOAQAA.rar" rel="nofollow"&gt;tool.rar&lt;/a&gt;，解压文件后找到tool.bat&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/30/20250730112124997.png"&gt;&lt;img src="https://t.freeblock.cn/2025/07/30/20250730112124997.png" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/30/20250730112124997.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;2.右键选择以管理员身份运行&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/30/20250730112141377.png"&gt;&lt;img src="https://t.freeblock.cn/2025/07/30/20250730112141377.png" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/30/20250730112141377.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;3.工具完成自动操作后，手动重启&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/30/20250730112226606.png"&gt;&lt;img src="https://t.freeblock.cn/2025/07/30/20250730112226606.png" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/30/20250730112226606.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;4.重启出现英文页面后，按界面提示点按&lt;strong&gt;4次F3&lt;/strong&gt;键则表示同意关闭，等待电脑启动后完成操作。&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/30/20250730112254201.png"&gt;&lt;img src="https://t.freeblock.cn/2025/07/30/20250730112254201.png" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/30/20250730112254201.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;</description><content:encoded><![CDATA[<h2 id="原理">原理：<a class="heading-anchor" href="#原理" aria-label="链接到此章节"></a></h2>
+<p>关闭VBS，大部分新windows电脑都是跑在hyperv虚拟机上的，但是如果关闭了其实可以提升性能，理论上性能低一些的设备效果更显著</p>
+<p>应微软要求，笔记本预装Win11 镜像出货的机型会默认打开“Virtualization-based Security（VBS）基于虚拟化的安全性”（以下简称VBS）功能，此功能打开可能会导致部分游戏性能下降卡顿等情况。有关VBS的介绍，详情请参考: <a href="https://learn.microsoft.com/zh-cn/windows-hardware/design/device-experiences/oem-vbs?view=windows-11" rel="nofollow">https://learn.microsoft.com/zh-cn/windows-hardware/design/device-experiences/oem-vbs?view=windows-11</a></p>
+<h3 id="检测方法">检测方法：<a class="heading-anchor" href="#检测方法" aria-label="链接到此章节"></a></h3>
+<p>参考下面方法查看该功能是否打开(注意，并非所有机型支持VBS，是否已开启功能以下面查询结果为准)<br>
+Win键+R调出运行窗口，输入msinfo32</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/30/20250730111943347.png"><img src="https://t.freeblock.cn/2025/07/30/20250730111943347.png" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/30/20250730111943347.png" style="max-width: 100%;" loading="eager" decoding="async" fetchpriority="high"></a></p>
+<p>然后找到基于虚拟化的安全性（Virtualization based security）值为“正在运行（running）”表示该功能已打开， “未启用”表示该功能已关闭）。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/30/20250730112002341.png"><img src="https://t.freeblock.cn/2025/07/30/20250730112002341.png" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/30/20250730112002341.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="关闭vbs解决方案">关闭VBS解决方案：<a class="heading-anchor" href="#关闭vbs解决方案" aria-label="链接到此章节"></a></h3>
+<p>1.点击下载压缩包<a href="https://consumer-tkbdownload.huawei.com/ctkbfm/servlet/download/downloadServlet/H4sIAAAAAAAAAD2PzU7DMBCE38Xngtb2-mc5YTeNygVxKA_gJA61FJLKTUAU8e44KOI4szP6dr7Zco359HWJ7IFxtmPd9DluUhbZpyE-h_dVztM03OeQN_clzOfiNtFo0ZlAvW1QG2qUBOwFomkjtFKXdJNuT12JHt3j7XzXjlxZJYxaT22OYU7TeEorgmsgLHXgALBj1_Q2hnnJK1wbd7Ag0IBEJwjAIdZkPAkSXBiypNFjhft6b1WtNQgnta-855XjJF1hfYQhda__a-e8xL_ftrVHx35-AebenPsOAQAA.rar" rel="nofollow">tool.rar</a>，解压文件后找到tool.bat</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/30/20250730112124997.png"><img src="https://t.freeblock.cn/2025/07/30/20250730112124997.png" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/30/20250730112124997.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p>2.右键选择以管理员身份运行</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/30/20250730112141377.png"><img src="https://t.freeblock.cn/2025/07/30/20250730112141377.png" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/30/20250730112141377.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p>3.工具完成自动操作后，手动重启</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/30/20250730112226606.png"><img src="https://t.freeblock.cn/2025/07/30/20250730112226606.png" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/30/20250730112226606.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p>4.重启出现英文页面后，按界面提示点按<strong>4次F3</strong>键则表示同意关闭，等待电脑启动后完成操作。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://t.freeblock.cn/2025/07/30/20250730112254201.png"><img src="https://t.freeblock.cn/2025/07/30/20250730112254201.png" alt="img" data-canonical-src="https://t.freeblock.cn/2025/07/30/20250730112254201.png" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>]]></content:encoded><guid isPermaLink="true">https://blog.freeblock.cn/post/35.html</guid><pubDate>Wed, 30 Jul 2025 04:24:48 +0000</pubDate></item><item><title>驾考科目一笔记【图片，推荐】</title><link>https://blog.freeblock.cn/post/20.html</link><description>&lt;h2 id="第一节"&gt;第一节&lt;a class="heading-anchor" href="#第一节" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;h2 id="①-扣分"&gt;① 扣分&lt;a class="heading-anchor" href="#①-扣分" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="0320-一分关键词"&gt;03:20 一分关键词&lt;a class="heading-anchor" href="#0320-一分关键词" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247392.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247392.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247392.webp" style="max-width: 100%;" loading="eager" decoding="async" fetchpriority="high"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="0653-三分关键词"&gt;06:53 三分关键词&lt;a class="heading-anchor" href="#0653-三分关键词" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247466.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247466.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247466.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="0947-六分关键词"&gt;09:47 六分关键词&lt;a class="heading-anchor" href="#0947-六分关键词" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247476.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247476.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247476.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="1232-九分关键词"&gt;12:32 九分关键词&lt;a class="heading-anchor" href="#1232-九分关键词" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247453.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247453.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247453.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="1459-十二分关键词"&gt;14:59 十二分关键词&lt;a class="heading-anchor" href="#1459-十二分关键词" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247104.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247104.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247104.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="1704-号牌扣分3-9-12"&gt;17:04 号牌扣分3 9 12&lt;a class="heading-anchor" href="#1704-号牌扣分3-9-12" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247171.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247171.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247171.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="1839-9中超速扣分"&gt;18:39 9中超速扣分&lt;a class="heading-anchor" href="#1839-9中超速扣分" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247375.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247375.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247375.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="2214-7中超远扣分总结"&gt;22:14 7中超远扣分总结&lt;a class="heading-anchor" href="#2214-7中超远扣分总结" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247463.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247463.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247463.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="2503-货车超载1-3-6"&gt;25:03 货车超载1 3 6&lt;a class="heading-anchor" href="#2503-货车超载1-3-6" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247561.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247561.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247561.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="②-罚款"&gt;② 罚款&lt;a class="heading-anchor" href="#②-罚款" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="2531-200元以下找车相关"&gt;25:31 200元以下找车相关&lt;a class="heading-anchor" href="#2531-200元以下找车相关" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247683.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247683.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247683.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="2753-20到200元罚款关键词"&gt;27:53 20到200元罚款关键词&lt;a class="heading-anchor" href="#2753-20到200元罚款关键词" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247494.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247494.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247494.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="3121-200到500元罚款关键词"&gt;31:21 200到500元罚款关键词&lt;a class="heading-anchor" href="#3121-200到500元罚款关键词" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247419.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247419.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247419.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="3230-200到2000元罚款关键词"&gt;32:30 200到2000元罚款关键词&lt;a class="heading-anchor" href="#3230-200到2000元罚款关键词" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247507.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247507.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247507.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="3437-500到2000元罚款关键词"&gt;34:37 500到2000元罚款关键词&lt;a class="heading-anchor" href="#3437-500到2000元罚款关键词" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247051.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247051.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247051.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="3610-审验相关处罚"&gt;36:10 审验相关处罚&lt;a class="heading-anchor" href="#3610-审验相关处罚" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247043.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247043.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247043.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="3758-代计分三五倍"&gt;37:58 代计分三五倍&lt;a class="heading-anchor" href="#3758-代计分三五倍" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247131.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247131.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247131.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="3923-酒驾处罚"&gt;39:23 酒驾处罚&lt;a class="heading-anchor" href="#3923-酒驾处罚" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247903.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161247903.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247903.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="③-驾驶证"&gt;③ 驾驶证&lt;a class="heading-anchor" href="#③-驾驶证" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="4233-驾驶考试要求"&gt;42:33 驾驶考试要求&lt;a class="heading-anchor" href="#4233-驾驶考试要求" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248068.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248068.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248068.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="4412-常考准驾车型"&gt;44:12 常考准驾车型&lt;a class="heading-anchor" href="#4412-常考准驾车型" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248157.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248157.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248157.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="4732-吊销几年几年不得申领"&gt;47:32 吊销几年？几年不得申领？&lt;a class="heading-anchor" href="#4732-吊销几年几年不得申领" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;h3 id="heading-25"&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248527.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248527.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248527.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;a class="heading-anchor" href="#heading-25" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;h3 id="5043-补证换证去哪儿"&gt;50:43 补证，换证去哪儿？&lt;a class="heading-anchor" href="#5043-补证换证去哪儿" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248617.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248617.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248617.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="5252-驾驶证审验"&gt;52:52 驾驶证审验&lt;a class="heading-anchor" href="#5252-驾驶证审验" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248926.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248926.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248926.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="5357-实习期考点"&gt;53:57 实习期考点&lt;a class="heading-anchor" href="#5357-实习期考点" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248884.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248884.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248884.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="5502-时间相关"&gt;55:02 时间相关&lt;a class="heading-anchor" href="#5502-时间相关" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248006.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248006.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248006.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="5539-申请增加准驾车型"&gt;55:39 申请增加准驾车型&lt;a class="heading-anchor" href="#5539-申请增加准驾车型" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248080.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248080.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248080.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="5822-机动车注册变更登记"&gt;58:22 机动车注册，变更登记&lt;a class="heading-anchor" href="#5822-机动车注册变更登记" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248641.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248641.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248641.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="5923-上路必带两证两标一号牌"&gt;59:23 上路必带两证两标一号牌&lt;a class="heading-anchor" href="#5923-上路必带两证两标一号牌" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248039.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248039.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248039.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="010123-满分教育"&gt;01:01:23 满分教育&lt;a class="heading-anchor" href="#010123-满分教育" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248084.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248084.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248084.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="010330-学法减分"&gt;01:03:30 学法减分&lt;a class="heading-anchor" href="#010330-学法减分" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248804.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248804.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248804.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="④-责任判定"&gt;④ 责任判定&lt;a class="heading-anchor" href="#④-责任判定" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="010501-危险驾驶交通肇事罪"&gt;01:05:01 危险驾驶，交通肇事罪&lt;a class="heading-anchor" href="#010501-危险驾驶交通肇事罪" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248645.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248645.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248645.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="010724-赔偿责任"&gt;01:07:24 赔偿责任&lt;a class="heading-anchor" href="#010724-赔偿责任" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248613.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248613.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248613.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="010926-判刑判几年"&gt;01:09:26 判刑判几年&lt;a class="heading-anchor" href="#010926-判刑判几年" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248480.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248480.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248480.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="第二节"&gt;第二节&lt;a class="heading-anchor" href="#第二节" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;h2 id="①通行原则"&gt;①通行原则&lt;a class="heading-anchor" href="#①通行原则" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="0137-核心口诀"&gt;01:37 核心口诀&lt;a class="heading-anchor" href="#0137-核心口诀" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248822.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248822.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248822.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="0314-会车让行谁先走"&gt;03:14 会车让行谁先走&lt;a class="heading-anchor" href="#0314-会车让行谁先走" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248247.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248247.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248247.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="0654-超车"&gt;06:54 超车&lt;a class="heading-anchor" href="#0654-超车" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248573.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248573.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248573.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="0950-禁止停车"&gt;09:50 禁止停车&lt;a class="heading-anchor" href="#0950-禁止停车" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248903.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248903.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248903.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="1129-变道"&gt;11:29 变道&lt;a class="heading-anchor" href="#1129-变道" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248968.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248968.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248968.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="1236-易错题-校车让行"&gt;12:36 易错题-校车让行&lt;a class="heading-anchor" href="#1236-易错题-校车让行" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248105.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248105.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248105.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="②复杂路段"&gt;②复杂路段&lt;a class="heading-anchor" href="#②复杂路段" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="1353-避开特殊路上的坑"&gt;13:53 避开特殊路上的坑&lt;a class="heading-anchor" href="#1353-避开特殊路上的坑" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248123.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161248123.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248123.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="1852-坡道停车方向盘题"&gt;18:52 坡道停车方向盘题&lt;a class="heading-anchor" href="#1852-坡道停车方向盘题" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249569.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249569.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249569.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="③特殊天气"&gt;③特殊天气&lt;a class="heading-anchor" href="#③特殊天气" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="2113-雨天雾天"&gt;21:13 雨天，雾天&lt;a class="heading-anchor" href="#2113-雨天雾天" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249614.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249614.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249614.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="2228-雪天大风天"&gt;22:28 雪天，大风天&lt;a class="heading-anchor" href="#2228-雪天大风天" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249626.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249626.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249626.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="2417-关键词答题法"&gt;24:17 关键词答题法&lt;a class="heading-anchor" href="#2417-关键词答题法" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249623.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249623.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249623.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="④速度专项"&gt;④速度专项&lt;a class="heading-anchor" href="#④速度专项" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="2718-速度高低"&gt;27:18 速度高低&lt;a class="heading-anchor" href="#2718-速度高低" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249709.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249709.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249709.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="2748-技巧"&gt;27:48 技巧&lt;a class="heading-anchor" href="#2748-技巧" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249565.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249565.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249565.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="2907-技巧二"&gt;29:07 技巧二&lt;a class="heading-anchor" href="#2907-技巧二" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249859.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249859.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249859.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="3043-高速公路行车速度"&gt;30:43 高速公路行车速度&lt;a class="heading-anchor" href="#3043-高速公路行车速度" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249960.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249960.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249960.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="3150-高速低能见度速度技巧"&gt;31:50 高速低能见度速度技巧&lt;a class="heading-anchor" href="#3150-高速低能见度速度技巧" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249005.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249005.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249005.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="⑤灯光仪表"&gt;⑤灯光仪表&lt;a class="heading-anchor" href="#⑤灯光仪表" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="3354-打什么灯"&gt;33:54 打什么灯？&lt;a class="heading-anchor" href="#3354-打什么灯" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249063.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249063.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249063.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="3637-仪表就记这几个"&gt;36:37 仪表就记这几个！&lt;a class="heading-anchor" href="#3637-仪表就记这几个" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249342.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249342.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249342.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="3730-4个常考的照明信号"&gt;37:30 4个常考的照明信号&lt;a class="heading-anchor" href="#3730-4个常考的照明信号" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249421.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249421.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249421.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="3842-操纵装置"&gt;38:42 操纵装置&lt;a class="heading-anchor" href="#3842-操纵装置" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249952.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249952.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249952.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="4038-简单仪表指示灯"&gt;40:38 简单仪表指示灯&lt;a class="heading-anchor" href="#4038-简单仪表指示灯" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249800.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249800.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249800.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249548.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249548.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249548.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="4227-易错仪表指示灯"&gt;42:27 易错仪表指示灯&lt;a class="heading-anchor" href="#4227-易错仪表指示灯" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249772.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249772.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249772.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="⑥事故处理"&gt;⑥事故处理&lt;a class="heading-anchor" href="#⑥事故处理" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="4533-爆胎技巧"&gt;45:33 爆胎技巧&lt;a class="heading-anchor" href="#4533-爆胎技巧" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249846.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249846.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249846.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="4721-故障停车4个考点"&gt;47:21 故障停车4个考点&lt;a class="heading-anchor" href="#4721-故障停车4个考点" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249321.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249321.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249321.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="4920-自己协商还是报警"&gt;49:20 自己协商还是报警&lt;a class="heading-anchor" href="#4920-自己协商还是报警" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249153.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249153.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249153.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="⑦现场急救"&gt;⑦现场急救&lt;a class="heading-anchor" href="#⑦现场急救" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="5226-急救先救命后治伤"&gt;52:26 急救先救命后治伤&lt;a class="heading-anchor" href="#5226-急救先救命后治伤" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249927.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249927.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249927.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="⑧信号灯"&gt;⑧信号灯&lt;a class="heading-anchor" href="#⑧信号灯" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="5623-交通信号灯易错4个点"&gt;56:23 交通信号灯易错4个点&lt;a class="heading-anchor" href="#5623-交通信号灯易错4个点" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249920.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249920.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249920.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="⑨交警手势"&gt;⑨交警手势&lt;a class="heading-anchor" href="#⑨交警手势" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="5846-停止信号"&gt;58:46 停止信号&lt;a class="heading-anchor" href="#5846-停止信号" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249995.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161249995.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249995.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="5901-直行信号"&gt;59:01 直行信号&lt;a class="heading-anchor" href="#5901-直行信号" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250036.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250036.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250036.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="5915-左转弯待转信号"&gt;59:15 左转弯待转信号&lt;a class="heading-anchor" href="#5915-左转弯待转信号" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250176.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250176.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250176.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="5932-减速慢行信号"&gt;59:32 减速慢行信号&lt;a class="heading-anchor" href="#5932-减速慢行信号" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250679.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250679.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250679.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="5945-变道信号"&gt;59:45 变道信号&lt;a class="heading-anchor" href="#5945-变道信号" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250929.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250929.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250929.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="010004-右转弯信号"&gt;01:00:04 右转弯信号&lt;a class="heading-anchor" href="#010004-右转弯信号" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250098.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250098.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250098.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="010032-左转弯信号"&gt;01:00:32 左转弯信号&lt;a class="heading-anchor" href="#010032-左转弯信号" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250801.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250801.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250801.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="010054-交警口诀"&gt;01:00:54 交警口诀&lt;a class="heading-anchor" href="#010054-交警口诀" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250094.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250094.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250094.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="⑩标志"&gt;⑩标志&lt;a class="heading-anchor" href="#⑩标志" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="010223-标志核心口诀"&gt;01:02:23 标志核心口诀&lt;a class="heading-anchor" href="#010223-标志核心口诀" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250052.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250052.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250052.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="010346-警告标志"&gt;01:03:46 警告标志&lt;a class="heading-anchor" href="#010346-警告标志" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250831.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250831.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250831.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="010833-禁令标志"&gt;01:08:33 禁令标志&lt;a class="heading-anchor" href="#010833-禁令标志" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250642.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250642.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250642.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="011050-易混标志"&gt;01:10:50 易混标志&lt;a class="heading-anchor" href="#011050-易混标志" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250572.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250572.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250572.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250336.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250336.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250336.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250335.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250335.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250335.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250002.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250002.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250002.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="011422-新标志"&gt;01:14:22 新标志&lt;a class="heading-anchor" href="#011422-新标志" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250187.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250187.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250187.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="11标线"&gt;11标线&lt;a class="heading-anchor" href="#11标线" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h3 id="011525-易混标线"&gt;01:15:25 易混标线&lt;a class="heading-anchor" href="#011525-易混标线" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250103.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250103.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250103.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250352.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250352.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250352.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250441.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250441.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250441.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250485.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250485.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250485.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250916.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250916.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250916.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250668.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250668.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250668.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="第三节"&gt;第三节&lt;a class="heading-anchor" href="#第三节" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;h2 id="0048-扣分总结"&gt;00:48 扣分总结&lt;a class="heading-anchor" href="#0048-扣分总结" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250652.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250652.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250652.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="0141-罚款总结"&gt;01:41 罚款总结&lt;a class="heading-anchor" href="#0141-罚款总结" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250894.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250894.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250894.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="0242-扣分三超总结"&gt;02:42 扣分三超总结&lt;a class="heading-anchor" href="#0242-扣分三超总结" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250217.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161250217.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250217.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="0413-考前急救口诀"&gt;04:13 考前急救口诀&lt;a class="heading-anchor" href="#0413-考前急救口诀" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161251130.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161251130.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161251130.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161251243.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161251243.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161251243.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="1505-常见英文缩写"&gt;15:05 常见英文缩写&lt;a class="heading-anchor" href="#1505-常见英文缩写" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161251902.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161251902.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161251902.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161251723.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161251723.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161251723.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="1953-抢分攻略"&gt;19:53 抢分攻略&lt;a class="heading-anchor" href="#1953-抢分攻略" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161251802.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161251802.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161251802.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161251673.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161251673.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161251673.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161251944.webp"&gt;&lt;img src="https://file.freetop.eu.org/2024/09/20/202409161251944.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161251944.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"&gt;&lt;/a&gt;&lt;/p&gt;</description><content:encoded><![CDATA[<h2 id="第一节">第一节<a class="heading-anchor" href="#第一节" aria-label="链接到此章节"></a></h2>
+<h2 id="①-扣分">① 扣分<a class="heading-anchor" href="#①-扣分" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="0320-一分关键词">03:20 一分关键词<a class="heading-anchor" href="#0320-一分关键词" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247392.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247392.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247392.webp" style="max-width: 100%;" loading="eager" decoding="async" fetchpriority="high"></a></p>
+<h3 id="0653-三分关键词">06:53 三分关键词<a class="heading-anchor" href="#0653-三分关键词" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247466.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247466.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247466.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="0947-六分关键词">09:47 六分关键词<a class="heading-anchor" href="#0947-六分关键词" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247476.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247476.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247476.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="1232-九分关键词">12:32 九分关键词<a class="heading-anchor" href="#1232-九分关键词" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247453.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247453.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247453.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="1459-十二分关键词">14:59 十二分关键词<a class="heading-anchor" href="#1459-十二分关键词" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247104.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247104.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247104.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="1704-号牌扣分3-9-12">17:04 号牌扣分3 9 12<a class="heading-anchor" href="#1704-号牌扣分3-9-12" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247171.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247171.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247171.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="1839-9中超速扣分">18:39 9中超速扣分<a class="heading-anchor" href="#1839-9中超速扣分" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247375.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247375.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247375.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="2214-7中超远扣分总结">22:14 7中超远扣分总结<a class="heading-anchor" href="#2214-7中超远扣分总结" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247463.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247463.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247463.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="2503-货车超载1-3-6">25:03 货车超载1 3 6<a class="heading-anchor" href="#2503-货车超载1-3-6" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247561.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247561.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247561.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="②-罚款">② 罚款<a class="heading-anchor" href="#②-罚款" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="2531-200元以下找车相关">25:31 200元以下找车相关<a class="heading-anchor" href="#2531-200元以下找车相关" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247683.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247683.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247683.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="2753-20到200元罚款关键词">27:53 20到200元罚款关键词<a class="heading-anchor" href="#2753-20到200元罚款关键词" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247494.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247494.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247494.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="3121-200到500元罚款关键词">31:21 200到500元罚款关键词<a class="heading-anchor" href="#3121-200到500元罚款关键词" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247419.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247419.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247419.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="3230-200到2000元罚款关键词">32:30 200到2000元罚款关键词<a class="heading-anchor" href="#3230-200到2000元罚款关键词" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247507.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247507.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247507.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="3437-500到2000元罚款关键词">34:37 500到2000元罚款关键词<a class="heading-anchor" href="#3437-500到2000元罚款关键词" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247051.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247051.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247051.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="3610-审验相关处罚">36:10 审验相关处罚<a class="heading-anchor" href="#3610-审验相关处罚" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247043.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247043.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247043.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="3758-代计分三五倍">37:58 代计分三五倍<a class="heading-anchor" href="#3758-代计分三五倍" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247131.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247131.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247131.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="3923-酒驾处罚">39:23 酒驾处罚<a class="heading-anchor" href="#3923-酒驾处罚" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161247903.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161247903.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161247903.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="③-驾驶证">③ 驾驶证<a class="heading-anchor" href="#③-驾驶证" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="4233-驾驶考试要求">42:33 驾驶考试要求<a class="heading-anchor" href="#4233-驾驶考试要求" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248068.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248068.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248068.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="4412-常考准驾车型">44:12 常考准驾车型<a class="heading-anchor" href="#4412-常考准驾车型" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248157.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248157.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248157.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="4732-吊销几年几年不得申领">47:32 吊销几年？几年不得申领？<a class="heading-anchor" href="#4732-吊销几年几年不得申领" aria-label="链接到此章节"></a></h3>
+<h3 id="heading-25"><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248527.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248527.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248527.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a><a class="heading-anchor" href="#heading-25" aria-label="链接到此章节"></a></h3>
+<h3 id="5043-补证换证去哪儿">50:43 补证，换证去哪儿？<a class="heading-anchor" href="#5043-补证换证去哪儿" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248617.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248617.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248617.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="5252-驾驶证审验">52:52 驾驶证审验<a class="heading-anchor" href="#5252-驾驶证审验" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248926.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248926.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248926.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="5357-实习期考点">53:57 实习期考点<a class="heading-anchor" href="#5357-实习期考点" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248884.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248884.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248884.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="5502-时间相关">55:02 时间相关<a class="heading-anchor" href="#5502-时间相关" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248006.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248006.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248006.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="5539-申请增加准驾车型">55:39 申请增加准驾车型<a class="heading-anchor" href="#5539-申请增加准驾车型" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248080.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248080.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248080.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="5822-机动车注册变更登记">58:22 机动车注册，变更登记<a class="heading-anchor" href="#5822-机动车注册变更登记" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248641.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248641.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248641.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="5923-上路必带两证两标一号牌">59:23 上路必带两证两标一号牌<a class="heading-anchor" href="#5923-上路必带两证两标一号牌" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248039.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248039.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248039.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="010123-满分教育">01:01:23 满分教育<a class="heading-anchor" href="#010123-满分教育" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248084.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248084.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248084.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="010330-学法减分">01:03:30 学法减分<a class="heading-anchor" href="#010330-学法减分" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248804.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248804.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248804.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="④-责任判定">④ 责任判定<a class="heading-anchor" href="#④-责任判定" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="010501-危险驾驶交通肇事罪">01:05:01 危险驾驶，交通肇事罪<a class="heading-anchor" href="#010501-危险驾驶交通肇事罪" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248645.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248645.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248645.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="010724-赔偿责任">01:07:24 赔偿责任<a class="heading-anchor" href="#010724-赔偿责任" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248613.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248613.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248613.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="010926-判刑判几年">01:09:26 判刑判几年<a class="heading-anchor" href="#010926-判刑判几年" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248480.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248480.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248480.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="第二节">第二节<a class="heading-anchor" href="#第二节" aria-label="链接到此章节"></a></h2>
+<h2 id="①通行原则">①通行原则<a class="heading-anchor" href="#①通行原则" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="0137-核心口诀">01:37 核心口诀<a class="heading-anchor" href="#0137-核心口诀" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248822.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248822.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248822.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="0314-会车让行谁先走">03:14 会车让行谁先走<a class="heading-anchor" href="#0314-会车让行谁先走" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248247.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248247.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248247.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="0654-超车">06:54 超车<a class="heading-anchor" href="#0654-超车" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248573.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248573.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248573.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="0950-禁止停车">09:50 禁止停车<a class="heading-anchor" href="#0950-禁止停车" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248903.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248903.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248903.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="1129-变道">11:29 变道<a class="heading-anchor" href="#1129-变道" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248968.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248968.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248968.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="1236-易错题-校车让行">12:36 易错题-校车让行<a class="heading-anchor" href="#1236-易错题-校车让行" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248105.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248105.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248105.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="②复杂路段">②复杂路段<a class="heading-anchor" href="#②复杂路段" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="1353-避开特殊路上的坑">13:53 避开特殊路上的坑<a class="heading-anchor" href="#1353-避开特殊路上的坑" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161248123.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161248123.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161248123.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="1852-坡道停车方向盘题">18:52 坡道停车方向盘题<a class="heading-anchor" href="#1852-坡道停车方向盘题" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249569.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249569.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249569.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="③特殊天气">③特殊天气<a class="heading-anchor" href="#③特殊天气" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="2113-雨天雾天">21:13 雨天，雾天<a class="heading-anchor" href="#2113-雨天雾天" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249614.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249614.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249614.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="2228-雪天大风天">22:28 雪天，大风天<a class="heading-anchor" href="#2228-雪天大风天" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249626.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249626.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249626.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="2417-关键词答题法">24:17 关键词答题法<a class="heading-anchor" href="#2417-关键词答题法" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249623.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249623.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249623.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="④速度专项">④速度专项<a class="heading-anchor" href="#④速度专项" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="2718-速度高低">27:18 速度高低<a class="heading-anchor" href="#2718-速度高低" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249709.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249709.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249709.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="2748-技巧">27:48 技巧<a class="heading-anchor" href="#2748-技巧" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249565.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249565.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249565.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="2907-技巧二">29:07 技巧二<a class="heading-anchor" href="#2907-技巧二" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249859.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249859.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249859.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="3043-高速公路行车速度">30:43 高速公路行车速度<a class="heading-anchor" href="#3043-高速公路行车速度" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249960.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249960.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249960.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="3150-高速低能见度速度技巧">31:50 高速低能见度速度技巧<a class="heading-anchor" href="#3150-高速低能见度速度技巧" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249005.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249005.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249005.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="⑤灯光仪表">⑤灯光仪表<a class="heading-anchor" href="#⑤灯光仪表" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="3354-打什么灯">33:54 打什么灯？<a class="heading-anchor" href="#3354-打什么灯" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249063.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249063.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249063.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="3637-仪表就记这几个">36:37 仪表就记这几个！<a class="heading-anchor" href="#3637-仪表就记这几个" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249342.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249342.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249342.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="3730-4个常考的照明信号">37:30 4个常考的照明信号<a class="heading-anchor" href="#3730-4个常考的照明信号" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249421.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249421.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249421.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="3842-操纵装置">38:42 操纵装置<a class="heading-anchor" href="#3842-操纵装置" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249952.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249952.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249952.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="4038-简单仪表指示灯">40:38 简单仪表指示灯<a class="heading-anchor" href="#4038-简单仪表指示灯" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249800.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249800.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249800.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249548.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249548.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249548.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="4227-易错仪表指示灯">42:27 易错仪表指示灯<a class="heading-anchor" href="#4227-易错仪表指示灯" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249772.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249772.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249772.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="⑥事故处理">⑥事故处理<a class="heading-anchor" href="#⑥事故处理" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="4533-爆胎技巧">45:33 爆胎技巧<a class="heading-anchor" href="#4533-爆胎技巧" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249846.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249846.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249846.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="4721-故障停车4个考点">47:21 故障停车4个考点<a class="heading-anchor" href="#4721-故障停车4个考点" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249321.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249321.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249321.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="4920-自己协商还是报警">49:20 自己协商还是报警<a class="heading-anchor" href="#4920-自己协商还是报警" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249153.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249153.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249153.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="⑦现场急救">⑦现场急救<a class="heading-anchor" href="#⑦现场急救" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="5226-急救先救命后治伤">52:26 急救先救命后治伤<a class="heading-anchor" href="#5226-急救先救命后治伤" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249927.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249927.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249927.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="⑧信号灯">⑧信号灯<a class="heading-anchor" href="#⑧信号灯" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="5623-交通信号灯易错4个点">56:23 交通信号灯易错4个点<a class="heading-anchor" href="#5623-交通信号灯易错4个点" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249920.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249920.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249920.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="⑨交警手势">⑨交警手势<a class="heading-anchor" href="#⑨交警手势" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="5846-停止信号">58:46 停止信号<a class="heading-anchor" href="#5846-停止信号" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161249995.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161249995.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161249995.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="5901-直行信号">59:01 直行信号<a class="heading-anchor" href="#5901-直行信号" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250036.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250036.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250036.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="5915-左转弯待转信号">59:15 左转弯待转信号<a class="heading-anchor" href="#5915-左转弯待转信号" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250176.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250176.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250176.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="5932-减速慢行信号">59:32 减速慢行信号<a class="heading-anchor" href="#5932-减速慢行信号" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250679.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250679.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250679.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="5945-变道信号">59:45 变道信号<a class="heading-anchor" href="#5945-变道信号" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250929.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250929.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250929.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="010004-右转弯信号">01:00:04 右转弯信号<a class="heading-anchor" href="#010004-右转弯信号" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250098.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250098.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250098.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="010032-左转弯信号">01:00:32 左转弯信号<a class="heading-anchor" href="#010032-左转弯信号" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250801.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250801.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250801.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="010054-交警口诀">01:00:54 交警口诀<a class="heading-anchor" href="#010054-交警口诀" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250094.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250094.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250094.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="⑩标志">⑩标志<a class="heading-anchor" href="#⑩标志" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="010223-标志核心口诀">01:02:23 标志核心口诀<a class="heading-anchor" href="#010223-标志核心口诀" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250052.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250052.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250052.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="010346-警告标志">01:03:46 警告标志<a class="heading-anchor" href="#010346-警告标志" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250831.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250831.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250831.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="010833-禁令标志">01:08:33 禁令标志<a class="heading-anchor" href="#010833-禁令标志" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250642.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250642.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250642.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="011050-易混标志">01:10:50 易混标志<a class="heading-anchor" href="#011050-易混标志" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250572.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250572.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250572.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250336.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250336.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250336.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250335.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250335.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250335.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250002.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250002.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250002.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h3 id="011422-新标志">01:14:22 新标志<a class="heading-anchor" href="#011422-新标志" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250187.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250187.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250187.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="11标线">11标线<a class="heading-anchor" href="#11标线" aria-label="链接到此章节"></a></h2>
+<hr>
+<h3 id="011525-易混标线">01:15:25 易混标线<a class="heading-anchor" href="#011525-易混标线" aria-label="链接到此章节"></a></h3>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250103.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250103.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250103.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250352.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250352.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250352.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250441.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250441.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250441.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250485.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250485.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250485.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250916.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250916.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250916.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250668.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250668.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250668.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="第三节">第三节<a class="heading-anchor" href="#第三节" aria-label="链接到此章节"></a></h2>
+<h2 id="0048-扣分总结">00:48 扣分总结<a class="heading-anchor" href="#0048-扣分总结" aria-label="链接到此章节"></a></h2>
+<hr>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250652.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250652.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250652.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="0141-罚款总结">01:41 罚款总结<a class="heading-anchor" href="#0141-罚款总结" aria-label="链接到此章节"></a></h2>
+<hr>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250894.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250894.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250894.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="0242-扣分三超总结">02:42 扣分三超总结<a class="heading-anchor" href="#0242-扣分三超总结" aria-label="链接到此章节"></a></h2>
+<hr>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161250217.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161250217.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161250217.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="0413-考前急救口诀">04:13 考前急救口诀<a class="heading-anchor" href="#0413-考前急救口诀" aria-label="链接到此章节"></a></h2>
+<hr>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161251130.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161251130.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161251130.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161251243.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161251243.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161251243.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="1505-常见英文缩写">15:05 常见英文缩写<a class="heading-anchor" href="#1505-常见英文缩写" aria-label="链接到此章节"></a></h2>
+<hr>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161251902.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161251902.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161251902.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161251723.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161251723.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161251723.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<h2 id="1953-抢分攻略">19:53 抢分攻略<a class="heading-anchor" href="#1953-抢分攻略" aria-label="链接到此章节"></a></h2>
+<hr>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161251802.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161251802.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161251802.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161251673.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161251673.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161251673.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://file.freetop.eu.org/2024/09/20/202409161251944.webp"><img src="https://file.freetop.eu.org/2024/09/20/202409161251944.webp" alt="image.jpg" data-canonical-src="https://file.freetop.eu.org/2024/09/20/202409161251944.webp" style="max-width: 100%;" loading="lazy" decoding="async" fetchpriority="low"></a></p>]]></content:encoded><guid isPermaLink="true">https://blog.freeblock.cn/post/20.html</guid><pubDate>Sun, 28 Jul 2024 11:05:45 +0000</pubDate></item><item><title>Markdown介绍及基本语法</title><link>https://blog.freeblock.cn/post/18.html</link><description>&lt;div class="markdown-alert markdown-alert-note"&gt;&lt;p class="markdown-alert-title"&gt;&lt;svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"&gt;&lt;path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"&gt;&lt;/path&gt;&lt;/svg&gt;Note&lt;/p&gt;&lt;p&gt;Markdown 是一种轻量级标记语言，它允许人们使用易读易写的纯文本格式编写文档，然后转换成结构化的HTML代码。Markdown 语法简单，但功能强大，广泛应用于博客、笔记、文档编写等方面。&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;以下是 Markdown 的一些常用语法：&lt;/p&gt;
+&lt;h2 id="标题"&gt;标题&lt;a class="heading-anchor" href="#标题" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;在文字前面加上 &lt;code class="notranslate"&gt;#&lt;/code&gt; 表示标题，然后 &lt;code class="notranslate"&gt;# &lt;/code&gt;与文字之间用空格隔开，&lt;code class="notranslate"&gt;#&lt;/code&gt; 的数量表示标题的级别：&lt;/p&gt;
+&lt;div class="highlight highlight-text-md"&gt;&lt;pre class="notranslate"&gt;&lt;span class="pl-mh"&gt;# &lt;span class="pl-en"&gt;一级标题&lt;/span&gt;&lt;/span&gt;
+&lt;span class="pl-mh"&gt;## &lt;span class="pl-en"&gt;二级标题&lt;/span&gt;&lt;/span&gt;
+&lt;span class="pl-mh"&gt;### &lt;span class="pl-en"&gt;三级标题&lt;/span&gt;&lt;/span&gt;
+&lt;span class="pl-mh"&gt;#### &lt;span class="pl-en"&gt;四级标题&lt;/span&gt;&lt;/span&gt;
+&lt;span class="pl-mh"&gt;##### &lt;span class="pl-en"&gt;五级标题&lt;/span&gt;&lt;/span&gt;
+&lt;span class="pl-mh"&gt;###### &lt;span class="pl-en"&gt;六级标题&lt;/span&gt;&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;h2 id="强调"&gt;强调&lt;a class="heading-anchor" href="#强调" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;em&gt;斜体&lt;/em&gt; ：将文字两边各加上一个 &lt;code class="notranslate"&gt;*&lt;/code&gt; 或 &lt;code class="notranslate"&gt;_&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;粗体&lt;/strong&gt;：将文字两边各加上两个 &lt;code class="notranslate"&gt;*&lt;/code&gt; 或 &lt;code class="notranslate"&gt;_&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;em&gt;&lt;strong&gt;粗斜体&lt;/strong&gt;&lt;/em&gt;：将文字两边各加上三个 &lt;code class="notranslate"&gt;*&lt;/code&gt; 或 &lt;code class="notranslate"&gt;_&lt;/code&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="列表"&gt;列表&lt;a class="heading-anchor" href="#列表" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;无序列表：使用 &lt;code class="notranslate"&gt;*&lt;/code&gt;、&lt;code class="notranslate"&gt;+&lt;/code&gt; 或 &lt;code class="notranslate"&gt;-&lt;/code&gt; 加上一个空格。&lt;/li&gt;
+&lt;li&gt;有序列表：使用数字加点加空格。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="链接与图片"&gt;链接与图片&lt;a class="heading-anchor" href="#链接与图片" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;链接：&lt;code class="notranslate"&gt;[显示文本](链接地址 "标题")&lt;/code&gt;&lt;/p&gt;
+&lt;div class="highlight highlight-text-md"&gt;&lt;pre class="notranslate"&gt;&lt;span class="pl-s"&gt;[&lt;/span&gt;百度&lt;span class="pl-s"&gt;]&lt;/span&gt;&lt;span class="pl-s"&gt;(&lt;/span&gt;&lt;span class="pl-corl"&gt;https://www.baidu.com&lt;/span&gt;&lt;span class="pl-s"&gt;)&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;图片：&lt;code class="notranslate"&gt;![替代文字](图片链接 "标题")&lt;/code&gt;&lt;/p&gt;
+&lt;div class="highlight highlight-text-md"&gt;&lt;pre class="notranslate"&gt;&lt;span class="pl-s"&gt;![&lt;/span&gt;这是一张图片&lt;span class="pl-s"&gt;]&lt;/span&gt;&lt;span class="pl-s"&gt;(&lt;/span&gt;&lt;span class="pl-corl"&gt;https://example.com/image.jpg&lt;/span&gt;&lt;span class="pl-s"&gt;)&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;"标题"指鼠标悬停在链接上时显示的文本，该项非必要项&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="引用"&gt;引用&lt;a class="heading-anchor" href="#引用" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;在引用的文字前加上 &lt;code class="notranslate"&gt;&amp;gt;&lt;/code&gt; 符号：&lt;/p&gt;
+&lt;h2 id="代码"&gt;代码&lt;a class="heading-anchor" href="#代码" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;行内代码：用一对反引号"`"包围代码:`code`→&lt;code class="notranslate"&gt;code&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;代码块：用一对三个反引号上下包围代码块。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;```（可以在后面加上代码语言如：python）&lt;br&gt;
+print("Hello World")&lt;br&gt;
+```&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="表格"&gt;表格&lt;a class="heading-anchor" href="#表格" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;使用 &lt;code class="notranslate"&gt;|&lt;/code&gt; 和 &lt;code class="notranslate"&gt;-&lt;/code&gt; 创建表格：&lt;/p&gt;
+&lt;div class="highlight highlight-text-md"&gt;&lt;pre class="notranslate"&gt;&lt;span class="pl-ml"&gt;|&lt;/span&gt; 标题1 &lt;span class="pl-ml"&gt;|&lt;/span&gt; 标题2 &lt;span class="pl-ml"&gt;|&lt;/span&gt; 标题3 &lt;span class="pl-ml"&gt;|&lt;/span&gt;
+&lt;span class="pl-ml"&gt;|&lt;/span&gt;-------&lt;span class="pl-ml"&gt;|&lt;/span&gt;-------&lt;span class="pl-ml"&gt;|&lt;/span&gt;-------&lt;span class="pl-ml"&gt;|&lt;/span&gt;
+&lt;span class="pl-ml"&gt;|&lt;/span&gt; 单元格1 &lt;span class="pl-ml"&gt;|&lt;/span&gt; 单元格2 &lt;span class="pl-ml"&gt;|&lt;/span&gt; 单元格3 &lt;span class="pl-ml"&gt;|&lt;/span&gt;
+&lt;span class="pl-ml"&gt;|&lt;/span&gt; 单元格4 &lt;span class="pl-ml"&gt;|&lt;/span&gt; 单元格5 &lt;span class="pl-ml"&gt;|&lt;/span&gt; 单元格6 &lt;span class="pl-ml"&gt;|&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;markdown-accessiblity-table&gt;&lt;table role="table"&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;标题1&lt;/th&gt;
+&lt;th&gt;标题2&lt;/th&gt;
+&lt;th&gt;标题3&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;单元格1&lt;/td&gt;
+&lt;td&gt;单元格2&lt;/td&gt;
+&lt;td&gt;单元格3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;单元格4&lt;/td&gt;
+&lt;td&gt;单元格5&lt;/td&gt;
+&lt;td&gt;单元格6&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/markdown-accessiblity-table&gt;
+&lt;h2 id="分隔线"&gt;分隔线&lt;a class="heading-anchor" href="#分隔线" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;使用三个以上的 &lt;code class="notranslate"&gt;*&lt;/code&gt;、&lt;code class="notranslate"&gt;-&lt;/code&gt; 或 &lt;code class="notranslate"&gt;_&lt;/code&gt; 来创建分隔线：&lt;/p&gt;
+&lt;h2 id="警报"&gt;警报&lt;a class="heading-anchor" href="#警报" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;pre class="notranslate"&gt;&lt;code class="notranslate"&gt;&amp;gt; [!NOTE]
+&amp;gt; Useful information that users should know, even when skimming content.
+
+&amp;gt; [!TIP]
+&amp;gt; Helpful advice for doing things better or more easily.
+
+&amp;gt; [!IMPORTANT]
+&amp;gt; Key information users need to know to achieve their goal.
+
+&amp;gt; [!WARNING]
+&amp;gt; Urgent info that needs immediate user attention to avoid problems.
+
+&amp;gt; [!CAUTION]
+&amp;gt; Advises about risks or negative outcomes of certain actions.
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div class="markdown-alert markdown-alert-note"&gt;&lt;p class="markdown-alert-title"&gt;&lt;svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"&gt;&lt;path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"&gt;&lt;/path&gt;&lt;/svg&gt;Note&lt;/p&gt;&lt;p&gt;Useful information that users should know, even when skimming content.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="markdown-alert markdown-alert-tip"&gt;&lt;p class="markdown-alert-title"&gt;&lt;svg data-component="Octicon" class="octicon octicon-light-bulb mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"&gt;&lt;path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"&gt;&lt;/path&gt;&lt;/svg&gt;Tip&lt;/p&gt;&lt;p&gt;Helpful advice for doing things better or more easily.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="markdown-alert markdown-alert-important"&gt;&lt;p class="markdown-alert-title"&gt;&lt;svg data-component="Octicon" class="octicon octicon-report mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"&gt;&lt;path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"&gt;&lt;/path&gt;&lt;/svg&gt;Important&lt;/p&gt;&lt;p&gt;Key information users need to know to achieve their goal.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="markdown-alert markdown-alert-warning"&gt;&lt;p class="markdown-alert-title"&gt;&lt;svg data-component="Octicon" class="octicon octicon-alert mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"&gt;&lt;path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"&gt;&lt;/path&gt;&lt;/svg&gt;Warning&lt;/p&gt;&lt;p&gt;Urgent info that needs immediate user attention to avoid problems.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="markdown-alert markdown-alert-caution"&gt;&lt;p class="markdown-alert-title"&gt;&lt;svg data-component="Octicon" class="octicon octicon-stop mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"&gt;&lt;path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"&gt;&lt;/path&gt;&lt;/svg&gt;Caution&lt;/p&gt;&lt;p&gt;Advises about risks or negative outcomes of certain actions.&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2 id="html-代码"&gt;HTML 代码&lt;a class="heading-anchor" href="#html-代码" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Markdown 支持直接插入 HTML 代码，但某些平台可能会限制这一功能。&lt;/p&gt;
+&lt;h2 id="转义字符"&gt;转义字符&lt;a class="heading-anchor" href="#转义字符" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;您可以在 Markdown 字符前使用 \ 命令 Markdown 解析器忽略（转义）Markdown 格式：*这不是一个斜体*&lt;/p&gt;
+&lt;div class="markdown-alert markdown-alert-tip"&gt;&lt;p class="markdown-alert-title"&gt;&lt;svg data-component="Octicon" class="octicon octicon-light-bulb mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"&gt;&lt;path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"&gt;&lt;/path&gt;&lt;/svg&gt;Tip&lt;/p&gt;&lt;p&gt;根据不同的解析器或平台（如 Github），还可能支持额外的功能或语法。详见&lt;a href="https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax"&gt;Github Markdown语法官方文档&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+</description><content:encoded><![CDATA[<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p>Markdown 是一种轻量级标记语言，它允许人们使用易读易写的纯文本格式编写文档，然后转换成结构化的HTML代码。Markdown 语法简单，但功能强大，广泛应用于博客、笔记、文档编写等方面。</p>
+</div>
+<p>以下是 Markdown 的一些常用语法：</p>
+<h2 id="标题">标题<a class="heading-anchor" href="#标题" aria-label="链接到此章节"></a></h2>
+<p>在文字前面加上 <code class="notranslate">#</code> 表示标题，然后 <code class="notranslate"># </code>与文字之间用空格隔开，<code class="notranslate">#</code> 的数量表示标题的级别：</p>
+<div class="highlight highlight-text-md"><pre class="notranslate"><span class="pl-mh"># <span class="pl-en">一级标题</span></span>
+<span class="pl-mh">## <span class="pl-en">二级标题</span></span>
+<span class="pl-mh">### <span class="pl-en">三级标题</span></span>
+<span class="pl-mh">#### <span class="pl-en">四级标题</span></span>
+<span class="pl-mh">##### <span class="pl-en">五级标题</span></span>
+<span class="pl-mh">###### <span class="pl-en">六级标题</span></span></pre></div>
+<h2 id="强调">强调<a class="heading-anchor" href="#强调" aria-label="链接到此章节"></a></h2>
+<ul>
+<li><em>斜体</em> ：将文字两边各加上一个 <code class="notranslate">*</code> 或 <code class="notranslate">_</code>。</li>
+<li><strong>粗体</strong>：将文字两边各加上两个 <code class="notranslate">*</code> 或 <code class="notranslate">_</code>。</li>
+<li><em><strong>粗斜体</strong></em>：将文字两边各加上三个 <code class="notranslate">*</code> 或 <code class="notranslate">_</code>。</li>
+</ul>
+<h2 id="列表">列表<a class="heading-anchor" href="#列表" aria-label="链接到此章节"></a></h2>
+<ul>
+<li>无序列表：使用 <code class="notranslate">*</code>、<code class="notranslate">+</code> 或 <code class="notranslate">-</code> 加上一个空格。</li>
+<li>有序列表：使用数字加点加空格。</li>
+</ul>
+<h2 id="链接与图片">链接与图片<a class="heading-anchor" href="#链接与图片" aria-label="链接到此章节"></a></h2>
+<ul>
+<li>
+<p>链接：<code class="notranslate">[显示文本](链接地址 "标题")</code></p>
+<div class="highlight highlight-text-md"><pre class="notranslate"><span class="pl-s">[</span>百度<span class="pl-s">]</span><span class="pl-s">(</span><span class="pl-corl">https://www.baidu.com</span><span class="pl-s">)</span></pre></div>
+</li>
+<li>
+<p>图片：<code class="notranslate">![替代文字](图片链接 "标题")</code></p>
+<div class="highlight highlight-text-md"><pre class="notranslate"><span class="pl-s">![</span>这是一张图片<span class="pl-s">]</span><span class="pl-s">(</span><span class="pl-corl">https://example.com/image.jpg</span><span class="pl-s">)</span></pre></div>
+</li>
+</ul>
+<blockquote>
+<p>"标题"指鼠标悬停在链接上时显示的文本，该项非必要项</p>
+</blockquote>
+<h2 id="引用">引用<a class="heading-anchor" href="#引用" aria-label="链接到此章节"></a></h2>
+<p>在引用的文字前加上 <code class="notranslate">&gt;</code> 符号：</p>
+<h2 id="代码">代码<a class="heading-anchor" href="#代码" aria-label="链接到此章节"></a></h2>
+<ul>
+<li>行内代码：用一对反引号"`"包围代码:`code`→<code class="notranslate">code</code></li>
+<li>代码块：用一对三个反引号上下包围代码块。</li>
+</ul>
+<blockquote>
+<p>```（可以在后面加上代码语言如：python）<br>
+print("Hello World")<br>
+```</p>
+</blockquote>
+<h2 id="表格">表格<a class="heading-anchor" href="#表格" aria-label="链接到此章节"></a></h2>
+<p>使用 <code class="notranslate">|</code> 和 <code class="notranslate">-</code> 创建表格：</p>
+<div class="highlight highlight-text-md"><pre class="notranslate"><span class="pl-ml">|</span> 标题1 <span class="pl-ml">|</span> 标题2 <span class="pl-ml">|</span> 标题3 <span class="pl-ml">|</span>
+<span class="pl-ml">|</span>-------<span class="pl-ml">|</span>-------<span class="pl-ml">|</span>-------<span class="pl-ml">|</span>
+<span class="pl-ml">|</span> 单元格1 <span class="pl-ml">|</span> 单元格2 <span class="pl-ml">|</span> 单元格3 <span class="pl-ml">|</span>
+<span class="pl-ml">|</span> 单元格4 <span class="pl-ml">|</span> 单元格5 <span class="pl-ml">|</span> 单元格6 <span class="pl-ml">|</span></pre></div>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>标题1</th>
+<th>标题2</th>
+<th>标题3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单元格1</td>
+<td>单元格2</td>
+<td>单元格3</td>
+</tr>
+<tr>
+<td>单元格4</td>
+<td>单元格5</td>
+<td>单元格6</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2 id="分隔线">分隔线<a class="heading-anchor" href="#分隔线" aria-label="链接到此章节"></a></h2>
+<p>使用三个以上的 <code class="notranslate">*</code>、<code class="notranslate">-</code> 或 <code class="notranslate">_</code> 来创建分隔线：</p>
+<h2 id="警报">警报<a class="heading-anchor" href="#警报" aria-label="链接到此章节"></a></h2>
+<pre class="notranslate"><code class="notranslate">&gt; [!NOTE]
+&gt; Useful information that users should know, even when skimming content.
+
+&gt; [!TIP]
+&gt; Helpful advice for doing things better or more easily.
+
+&gt; [!IMPORTANT]
+&gt; Key information users need to know to achieve their goal.
+
+&gt; [!WARNING]
+&gt; Urgent info that needs immediate user attention to avoid problems.
+
+&gt; [!CAUTION]
+&gt; Advises about risks or negative outcomes of certain actions.
+</code></pre>
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p>Useful information that users should know, even when skimming content.</p>
+</div>
+<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p><p>Helpful advice for doing things better or more easily.</p>
+</div>
+<div class="markdown-alert markdown-alert-important"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-report mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p><p>Key information users need to know to achieve their goal.</p>
+</div>
+<div class="markdown-alert markdown-alert-warning"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-alert mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p><p>Urgent info that needs immediate user attention to avoid problems.</p>
+</div>
+<div class="markdown-alert markdown-alert-caution"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-stop mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Caution</p><p>Advises about risks or negative outcomes of certain actions.</p>
+</div>
+<h2 id="html-代码">HTML 代码<a class="heading-anchor" href="#html-代码" aria-label="链接到此章节"></a></h2>
+<p>Markdown 支持直接插入 HTML 代码，但某些平台可能会限制这一功能。</p>
+<h2 id="转义字符">转义字符<a class="heading-anchor" href="#转义字符" aria-label="链接到此章节"></a></h2>
+<p>您可以在 Markdown 字符前使用 \ 命令 Markdown 解析器忽略（转义）Markdown 格式：*这不是一个斜体*</p>
+<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p><p>根据不同的解析器或平台（如 Github），还可能支持额外的功能或语法。详见<a href="https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Github Markdown语法官方文档</a></p>
+</div>
+]]></content:encoded><guid isPermaLink="true">https://blog.freeblock.cn/post/18.html</guid><pubDate>Tue, 16 Jul 2024 08:26:27 +0000</pubDate></item><item><title>世界，你好</title><link>https://blog.freeblock.cn/post/4.html</link><description>&lt;p&gt;世界，你好。&lt;/p&gt;
+</description><content:encoded><![CDATA[<p>世界，你好。</p>
+]]></content:encoded><guid isPermaLink="true">https://blog.freeblock.cn/post/4.html</guid><pubDate>Sun, 23 Jun 2024 08:16:44 +0000</pubDate></item><item><title>友情链接</title><link>https://blog.freeblock.cn/link.html</link><description>&lt;p&gt;这里记录了一些有趣的链接。&lt;/p&gt;
+&lt;h2 id="我的友链"&gt;我的友链：&lt;a class="heading-anchor" href="#我的友链" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://blog.freeblock.cn" rel="nofollow"&gt;CJW博客&lt;/a&gt; 不屈的心，不懈的努力，不忘欣赏沿路的风景&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="博客圈子"&gt;博客圈子&lt;a class="heading-anchor" href="#博客圈子" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.boyouquan.com/home" rel="nofollow"&gt;博友圈&lt;/a&gt; 博客人的朋友圈，博客收录与文章 RSS 聚合网站。&lt;a href="https://www.boyouquan.com/planet-shuttle" rel="nofollow"&gt;星球穿梭&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://chuanliu.org/" rel="nofollow"&gt;川流&lt;/a&gt; 取川之意，流水之情。&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.foreverblog.cn/" rel="nofollow"&gt;十年之约&lt;/a&gt; 一个人的寂寞，一群人的狂欢。&lt;a href="https://www.foreverblog.cn/go.html" rel="nofollow"&gt;虫洞穿梭&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="友链申请要求"&gt;友链申请要求：&lt;a class="heading-anchor" href="#友链申请要求" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h4&gt;
+&lt;p&gt;✅ 网站能够正常访问&lt;br&gt;
+✅ 网站类型为个人博客&lt;br&gt;
+✅ 网站需要包含本站友链&lt;br&gt;
+✅ 网站需要开通一年以上，且原创文章不少于 3 篇&lt;br&gt;
+❌ 不接受商业性或包含侵入性广告的站点&lt;br&gt;
+❌ 不接受违反中华人民共和国法律法规的站点&lt;/p&gt;
+&lt;p&gt;如果符合如上条件，可在本页面申请&lt;br&gt;
+申请前记得先添加本站哦~&lt;/p&gt;</description><content:encoded><![CDATA[<p>这里记录了一些有趣的链接。</p>
+<h2 id="我的友链">我的友链：<a class="heading-anchor" href="#我的友链" aria-label="链接到此章节"></a></h2>
+<ul>
+<li><a href="https://blog.freeblock.cn" rel="nofollow">CJW博客</a> 不屈的心，不懈的努力，不忘欣赏沿路的风景</li>
+</ul>
+<h3 id="博客圈子">博客圈子<a class="heading-anchor" href="#博客圈子" aria-label="链接到此章节"></a></h3>
+<ul>
+<li><a href="https://www.boyouquan.com/home" rel="nofollow">博友圈</a> 博客人的朋友圈，博客收录与文章 RSS 聚合网站。<a href="https://www.boyouquan.com/planet-shuttle" rel="nofollow">星球穿梭</a></li>
+<li><a href="https://chuanliu.org/" rel="nofollow">川流</a> 取川之意，流水之情。</li>
+<li><a href="https://www.foreverblog.cn/" rel="nofollow">十年之约</a> 一个人的寂寞，一群人的狂欢。<a href="https://www.foreverblog.cn/go.html" rel="nofollow">虫洞穿梭</a></li>
+</ul>
+<h4 id="友链申请要求">友链申请要求：<a class="heading-anchor" href="#友链申请要求" aria-label="链接到此章节"></a></h4>
+<p>✅ 网站能够正常访问<br>
+✅ 网站类型为个人博客<br>
+✅ 网站需要包含本站友链<br>
+✅ 网站需要开通一年以上，且原创文章不少于 3 篇<br>
+❌ 不接受商业性或包含侵入性广告的站点<br>
+❌ 不接受违反中华人民共和国法律法规的站点</p>
+<p>如果符合如上条件，可在本页面申请<br>
+申请前记得先添加本站哦~</p>]]></content:encoded><guid isPermaLink="true">https://blog.freeblock.cn/link.html</guid><pubDate>Fri, 21 Jun 2024 13:23:21 +0000</pubDate></item><item><title>关于</title><link>https://blog.freeblock.cn/about.html</link><description>&lt;p&gt;&lt;section class="about-hero-card"&gt;&lt;img class="about-hero-avatar" src="https://blog.freeblock.cn/img/avatar.webp" alt="CJW" width="68" height="68" loading="eager" decoding="async" fetchpriority="high"&gt;&lt;div class="about-hero-meta"&gt;&lt;h2 id="星源笔记--cjw"&gt;星源笔记 · CJW&lt;a class="heading-anchor" href="#星源笔记--cjw" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;一位热爱探索互联网的大学生，在这里记录折腾、技术笔记与生活片段。&lt;/p&gt;&lt;div class="about-tags"&gt;&lt;span class="about-tag"&gt;自 2018 年秋&lt;/span&gt;&lt;span class="about-tag"&gt;GitHub Issues 驱动&lt;/span&gt;&lt;span class="about-tag"&gt;Gmeek 静态构建&lt;/span&gt;&lt;span class="about-tag"&gt;EdgeOne Pages&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;div class="about-info-grid"&gt;&lt;section class="about-info-card"&gt;&lt;h2 id="建站历程"&gt;建站历程&lt;a class="heading-anchor" href="#建站历程" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;始建于 2018 年秋，一路从动态程序折腾到极简纯静态架构，专注把文字和阅读体验留下来。&lt;/p&gt;&lt;/section&gt;&lt;section class="about-info-card"&gt;&lt;h2 id="技术架构"&gt;技术架构&lt;a class="heading-anchor" href="#技术架构" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;文章由 GitHub Issues 维护，通过 Gmeek 与 GitHub Actions 自动生成纯静态产物，并经 EdgeOne Pages 等多节点分发。&lt;/p&gt;&lt;/section&gt;&lt;section class="about-info-card about-contact-card"&gt;&lt;h2 id="联系与交流"&gt;联系与交流&lt;a class="heading-anchor" href="#联系与交流" aria-label="链接到此章节"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;有事交流或友链沟通，欢迎发送邮件至 &lt;a href="mailto:161688830@qq.com"&gt;161688830@qq.com&lt;/a&gt;，也可以直接在下方评论区留言。&lt;/p&gt;&lt;div class="about-contact-actions"&gt;&lt;button type="button" class="postCopyrightCopy" data-copy-email="161688830@qq.com"&gt;复制邮箱地址&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;/p&gt;</description><content:encoded><![CDATA[<p><section class="about-hero-card"><img class="about-hero-avatar" src="https://blog.freeblock.cn/img/avatar.webp" alt="CJW" width="68" height="68" loading="eager" decoding="async" fetchpriority="high"><div class="about-hero-meta"><h2 id="星源笔记--cjw">星源笔记 · CJW<a class="heading-anchor" href="#星源笔记--cjw" aria-label="链接到此章节"></a></h2><p>一位热爱探索互联网的大学生，在这里记录折腾、技术笔记与生活片段。</p><div class="about-tags"><span class="about-tag">自 2018 年秋</span><span class="about-tag">GitHub Issues 驱动</span><span class="about-tag">Gmeek 静态构建</span><span class="about-tag">EdgeOne Pages</span></div></div></section><div class="about-info-grid"><section class="about-info-card"><h2 id="建站历程">建站历程<a class="heading-anchor" href="#建站历程" aria-label="链接到此章节"></a></h2><p>始建于 2018 年秋，一路从动态程序折腾到极简纯静态架构，专注把文字和阅读体验留下来。</p></section><section class="about-info-card"><h2 id="技术架构">技术架构<a class="heading-anchor" href="#技术架构" aria-label="链接到此章节"></a></h2><p>文章由 GitHub Issues 维护，通过 Gmeek 与 GitHub Actions 自动生成纯静态产物，并经 EdgeOne Pages 等多节点分发。</p></section><section class="about-info-card about-contact-card"><h2 id="联系与交流">联系与交流<a class="heading-anchor" href="#联系与交流" aria-label="链接到此章节"></a></h2><p>有事交流或友链沟通，欢迎发送邮件至 <a href="mailto:161688830@qq.com">161688830@qq.com</a>，也可以直接在下方评论区留言。</p><div class="about-contact-actions"><button type="button" class="postCopyrightCopy" data-copy-email="161688830@qq.com">复制邮箱地址</button></div></section></div></p>]]></content:encoded><guid isPermaLink="true">https://blog.freeblock.cn/about.html</guid><pubDate>Fri, 21 Jun 2024 13:23:54 +0000</pubDate></item></channel></rss>

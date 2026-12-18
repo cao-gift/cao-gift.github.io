@@ -299,6 +299,16 @@
                     transition-duration: 0.01ms !important;
                 }
             }
+
+            @media (prefers-reduced-transparency: reduce) {
+                .toc,
+                .toc-icon,
+                .article-reading-tools {
+                    backdrop-filter: none !important;
+                    -webkit-backdrop-filter: none !important;
+                    background: #fffdf9 !important;
+                }
+            }
         `;
         document.head.appendChild(style);
     }
@@ -361,11 +371,17 @@
         const desktopProgressLabel = header.querySelector('.toc-progress-label');
         toc.appendChild(header);
 
+        function getHeadingLabel(heading) {
+            const clone = heading.cloneNode(true);
+            clone.querySelectorAll('.heading-anchor').forEach((node) => node.remove());
+            return clone.textContent.trim();
+        }
+
         const links = headings.map((heading) => {
             const link = document.createElement('a');
             const depth = Math.max(0, Number(heading.tagName.slice(1)) - minLevel);
             link.href = `#${heading.id}`;
-            link.textContent = heading.textContent;
+            link.textContent = getHeadingLabel(heading);
             link.dataset.id = heading.id;
             link.className = 'toc-link';
             link.style.paddingLeft = `${12 + depth * 12}px`;

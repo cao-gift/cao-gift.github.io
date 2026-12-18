@@ -1,52 +1,15 @@
 (function themeRuntimeBoot() {
     'use strict';
 
-    const PIN_ICON_PATH = 'M9.828.722a.5.5 0 0 1 .354.146l4.95 4.95a.5.5 0 0 1 0 .707c-.48.48-1.072.588-1.503.588-.177 0-.335-.018-.46-.039l-3.134 3.134a5.927 5.927 0 0 1 .16 1.013c.046.702-.032 1.687-.72 2.375a.5.5 0 0 1-.707 0l-2.829-2.828-3.182 3.182c-.195.195-1.219.902-1.414.707-.195-.195.512-1.22.707-1.414l3.182-3.182-2.828-2.829a.5.5 0 0 1 0-.707c.688-.688 1.673-.767 2.375-.72a5.922 5.922 0 0 1 1.013.16l3.134-3.133a2.772 2.772 0 0 1-.04-.461c0-.43.108-1.022.589-1.503a.5.5 0 0 1 .353-.146Z';
-
-    const LANGUAGE_DISPLAY_NAMES = {
-        js: 'JavaScript',
-        javascript: 'JavaScript',
-        ts: 'TypeScript',
-        typescript: 'TypeScript',
-        py: 'Python',
-        python: 'Python',
-        md: 'Markdown',
-        markdown: 'Markdown',
-        sh: 'Shell',
-        shell: 'Shell',
-        bash: 'Bash',
-        zsh: 'Zsh',
-        ps1: 'PowerShell',
-        powershell: 'PowerShell',
-        yml: 'YAML',
-        yaml: 'YAML',
-        json: 'JSON',
-        html: 'HTML',
-        xml: 'XML',
-        css: 'CSS',
-        scss: 'SCSS',
-        sql: 'SQL',
-        go: 'Go',
-        rust: 'Rust',
-        java: 'Java',
-        c: 'C',
-        cpp: 'C++',
-        csharp: 'C#',
-        dockerfile: 'Dockerfile',
-        text: 'Text',
-        plaintext: 'Text'
-    };
-
     function applyThemeRuntime() {
         if (window.__siteThemeRuntimeApplied) return;
         window.__siteThemeRuntimeApplied = true;
 
         const root = document.documentElement;
         const siteConfig = window.SiteRuntimeConfig || {};
-        const assetVersion = siteConfig.assetVersion || '20261218-1';
+        const assetVersion = siteConfig.assetVersion || '20261218-2';
         const pathname = window.location.pathname || '/';
 
-        // 覆盖旧模板中可能执行的 localStorage 主题切换脚本，保持统一浅色
         root.setAttribute('data-color-mode', 'light');
         const themeColorMeta = document.querySelector('meta[name="theme-color"]');
         if (themeColorMeta) themeColorMeta.setAttribute('content', '#f8f4ec');
@@ -96,6 +59,8 @@
 
         function ensureArticleFont() {
             if (!root.classList.contains('site-page-article')) return;
+            // 若构建期已生成按文章用字子集化的专属字体，直接跳过全量 11 分片加载
+            if (document.querySelector('style[data-article-font="subset"]')) return;
             if (document.getElementById('site-font-lxgw-wenkai')) return;
             const fontLink = document.createElement('link');
             fontLink.id = 'site-font-lxgw-wenkai';
@@ -147,81 +112,24 @@
             avatar.setAttribute('fetchpriority', 'high');
         }
 
-        /* ==================== 头部与导航优化 ==================== */
-
-        function arrangeHomeHero() {
-            if (!root.classList.contains('site-page-home')) return;
-            const titleLeft = document.querySelector('#header .title-left');
-            const subtitle = document.querySelector('.homeSubtitle');
-            if (titleLeft && subtitle && !titleLeft.contains(subtitle)) {
-                subtitle.style.marginBottom = '';
-                titleLeft.appendChild(subtitle);
-            }
-        }
+        /* ==================== 导航同源规范化与快捷搜索绑定 ==================== */
 
         function enhanceNavigation() {
-            const isHome = root.classList.contains('site-page-home');
-            const homeButton = document.getElementById('buttonHome');
-            if (homeButton && isHome) {
-                homeButton.remove();
-            }
-
-            // 清理历史模板可能残留的主题切换或顶部 RSS 按钮
-            document.querySelectorAll('#header .site-navigation button, #buttonRSS').forEach(function (el) {
-                const onclick = el.getAttribute('onclick') || '';
-                if (el.id === 'buttonRSS' || el.querySelector('#themeSwitch') || onclick.includes('modeSwitch')) {
-                    el.remove();
-                }
-            });
-
             const localHosts = ['blog.freeblock.cn', 'www.blog.freeblock.cn', 'cao-gift.github.io'];
-            const shortLabelMap = {
-                '首页': '首页',
-                '搜索': '搜索',
-                '归档': '归档',
-                '关于': '关于',
-                '友情链接': '友链'
-            };
 
-            document.querySelectorAll('#header .site-navigation a[href]').forEach(function (link) {
-                // 规范化同源链接（便于本地预览与镜像域访问）
+            document.querySelectorAll('#header .site-navigation a[href], #header a.headerBrand[href]').forEach(function (link) {
                 try {
                     const url = new URL(link.getAttribute('href'), window.location.href);
                     if (localHosts.includes(url.hostname)) {
-                        const sameOriginUrl = new URL(url.pathname + url.search + url.hash, window.location.origin).href;
-                        link.href = sameOriginUrl;
+                        link.href = new URL(url.pathname + url.search + url.hash, window.location.origin).href;
                     }
-                    // 当前页高亮标记
                     const linkPath = new URL(link.href, window.location.href).pathname;
-                    if (!link.hasAttribute('aria-current') && linkPath === pathname && linkPath !== '/') {
+                    if (!link.hasAttribute('aria-current') && link.closest('.site-navigation') && linkPath === pathname && linkPath !== '/') {
                         link.setAttribute('aria-current', 'page');
                     }
                 } catch (e) {}
 
-                // 为纯图标导航补充清晰中文短标签，降低访客认知成本
-                if (!link.querySelector('.nav-label')) {
-                    const rawTitle = (link.getAttribute('title') || link.getAttribute('aria-label') || '').trim();
-                    const shortText = shortLabelMap[rawTitle] || rawTitle.slice(0, 4);
-                    if (shortText) {
-                        const span = document.createElement('span');
-                        span.className = 'nav-label';
-                        span.textContent = shortText;
-                        link.appendChild(span);
-                        link.classList.add('has-nav-label');
-                    }
-                } else {
-                    link.classList.add('has-nav-label');
-                }
-
-                // 搜索按钮增加快捷键提示，并绑定弹窗呼出
                 if (link.id === 'buttonSearch' && !root.classList.contains('site-page-tag')) {
-                    if (!link.querySelector('.nav-kbd')) {
-                        const kbd = document.createElement('kbd');
-                        kbd.className = 'nav-kbd';
-                        kbd.textContent = '/';
-                        kbd.setAttribute('aria-hidden', 'true');
-                        link.appendChild(kbd);
-                    }
                     if (link.dataset.paletteBound !== '1') {
                         link.dataset.paletteBound = '1';
                         link.addEventListener('click', function (event) {
@@ -234,168 +142,65 @@
             });
         }
 
-        /* ==================== 文章列表：置顶、语义色点、快捷筛选 ==================== */
+        /* ==================== 首页标签筛选交互（DOM 已由模板预渲染） ==================== */
 
-        function enhanceListItems() {
-            document.querySelectorAll('.LabelTime').forEach(function (label) {
-                const match = label.textContent.trim().match(/^(?:\d{4}-)?(\d{2}-\d{2})$/);
-                if (match) label.dataset.shortDate = match[1];
-            });
-
-            // 将标签原始背景色转换为语义圆点变量 --tag-color
-            document.querySelectorAll('.listLabels .LabelName').forEach(function (badge) {
-                const rawBg = badge.style.backgroundColor;
-                if (rawBg && !badge.style.getPropertyValue('--tag-color')) {
-                    badge.style.setProperty('--tag-color', rawBg);
-                }
-            });
-
-            // 优化置顶项视觉：替换旧红色 upload 图标为柔和暖陶橘图钉 + 「置顶」胶囊
-            document.querySelectorAll('.SideNav-item').forEach(function (item) {
-                const pinPath = item.querySelector('.svgTop1');
-                if (!pinPath && !item.classList.contains('is-pinned')) return;
-
-                item.classList.add('is-pinned');
-                if (pinPath) {
-                    pinPath.setAttribute('d', PIN_ICON_PATH);
-                    const svg = pinPath.parentNode;
-                    if (svg) {
-                        svg.style.color = '';
-                        svg.setAttribute('viewBox', '0 0 16 16');
-                    }
-                }
-
-                const titleEl = item.querySelector('.listTitle');
-                if (titleEl && !item.querySelector('.postPinBadge')) {
-                    const row = document.createElement('span');
-                    row.className = 'listTitleRow';
-                    const badge = document.createElement('span');
-                    badge.className = 'postPinBadge';
-                    badge.textContent = '置顶';
-                    titleEl.parentNode.insertBefore(row, titleEl);
-                    row.appendChild(titleEl);
-                    row.appendChild(badge);
-                }
-            });
-        }
-
-        function buildHomeFilterBar() {
+        function bindHomeFilterBar() {
             if (!root.classList.contains('site-page-home')) return;
+            const bar = document.querySelector('.homeFilterBar');
             const nav = document.querySelector('#content > .SideNav');
-            if (!nav || document.querySelector('.homeFilterBar')) return;
+            if (!bar || !nav || bar.dataset.bound === '1') return;
 
             const items = Array.from(nav.querySelectorAll(':scope > .SideNav-item'));
-            if (items.length < 2) return;
-
-            const tagCounts = new Map();
-            const tagColors = new Map();
-            items.forEach(function (item) {
-                const labels = [];
-                item.querySelectorAll('.listLabels .LabelName').forEach(function (badge) {
-                    const name = badge.textContent.trim();
-                    if (!name) return;
-                    labels.push(name);
-                    tagCounts.set(name, (tagCounts.get(name) || 0) + 1);
-                    if (!tagColors.has(name)) {
-                        const color = badge.style.getPropertyValue('--tag-color') || badge.style.backgroundColor;
-                        if (color) tagColors.set(name, color);
-                    }
-                });
-                item.dataset.itemLabels = JSON.stringify(labels);
-            });
-
-            if (tagCounts.size < 2) return;
-
-            const bar = document.createElement('div');
-            bar.className = 'homeFilterBar';
-            bar.setAttribute('aria-label', '按标签筛选文章');
-
-            const chips = document.createElement('div');
-            chips.className = 'homeFilterChips';
-
-            const allTags = [['全部', items.length]].concat(
-                Array.from(tagCounts.entries()).sort(function (a, b) {
-                    return b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN');
-                })
-            );
-
-            let activeTag = '全部';
-            const buttons = [];
+            const buttons = Array.from(bar.querySelectorAll('.homeFilterChip'));
+            const stats = bar.querySelector('.homeStats');
+            if (!items.length || !buttons.length) return;
 
             function applyTag(nextTag) {
-                activeTag = nextTag;
                 let visibleCount = 0;
                 items.forEach(function (item) {
-                    const labels = JSON.parse(item.dataset.itemLabels || '[]');
-                    const show = activeTag === '全部' || labels.includes(activeTag);
+                    let labels = [];
+                    try { labels = JSON.parse(item.dataset.itemLabels || '[]'); } catch (e) {}
+                    const show = nextTag === '全部' || labels.includes(nextTag);
                     item.style.display = show ? '' : 'none';
                     if (show) visibleCount++;
                 });
                 buttons.forEach(function (btn) {
-                    btn.setAttribute('aria-pressed', String(btn.dataset.tag === activeTag));
+                    btn.setAttribute('aria-pressed', String(btn.dataset.tag === nextTag));
                 });
-                stats.textContent = activeTag === '全部'
-                    ? `共 ${items.length} 篇文章`
-                    : `${activeTag} · ${visibleCount} 篇`;
+                if (stats) {
+                    stats.textContent = nextTag === '全部'
+                        ? `共 ${items.length} 篇文章`
+                        : `${nextTag} · ${visibleCount} 篇`;
+                }
             }
 
-            allTags.forEach(function (entry) {
-                const name = entry[0];
-                const count = entry[1];
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.className = 'homeFilterChip';
-                button.dataset.tag = name;
-                button.setAttribute('aria-pressed', String(name === '全部'));
-
-                if (name !== '全部') {
-                    const dot = document.createElement('span');
-                    dot.className = 'chipDot';
-                    if (tagColors.has(name)) {
-                        dot.style.setProperty('--tag-color', tagColors.get(name));
-                    }
-                    button.appendChild(dot);
-                }
-
-                const text = document.createElement('span');
-                text.textContent = name;
-                const num = document.createElement('span');
-                num.className = 'chipCount';
-                num.textContent = String(count);
-
-                button.append(text, num);
-                button.addEventListener('click', function () {
-                    applyTag(name);
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    applyTag(btn.dataset.tag || '全部');
                 });
-                buttons.push(button);
-                chips.appendChild(button);
             });
-
-            const stats = document.createElement('span');
-            stats.className = 'homeStats';
-            stats.textContent = `共 ${items.length} 篇文章`;
-
-            bar.append(chips, stats);
-            nav.parentNode.insertBefore(bar, nav);
+            bar.dataset.bound = '1';
         }
 
-        /* ==================== 文章页增强：标题层级、图片、代码块、版权卡片、进度条 ==================== */
+        /* ==================== 文章页增强：锚点复制、图片兜底、版权卡片、进度条 ==================== */
 
-        function normalizeArticleHeadingLevels() {
+        function bindHeadingAnchors() {
             const article = document.getElementById('postBody');
-            if (!article) return;
-            let previousLevel = 1;
-            Array.from(article.querySelectorAll('h1,h2,h3,h4,h5,h6')).forEach(function (heading) {
-                const originalLevel = Number(heading.tagName.slice(1));
-                const nextLevel = Math.max(2, Math.min(originalLevel, previousLevel + 1));
-                previousLevel = nextLevel;
-                if (nextLevel === originalLevel) return;
-                const replacement = document.createElement(`h${nextLevel}`);
-                Array.from(heading.attributes).forEach(function (attribute) {
-                    replacement.setAttribute(attribute.name, attribute.value);
-                });
-                while (heading.firstChild) replacement.appendChild(heading.firstChild);
-                heading.replaceWith(replacement);
+            if (!article || article.dataset.anchorsBound === '1') return;
+            article.dataset.anchorsBound = '1';
+            article.addEventListener('click', async function (event) {
+                const anchor = event.target.closest('.heading-anchor');
+                if (!anchor) return;
+                const href = anchor.getAttribute('href') || '';
+                if (!href.startsWith('#')) return;
+                const fullUrl = `${window.location.origin}${window.location.pathname}${href}`;
+                try {
+                    await copyPlainText(fullUrl);
+                    anchor.classList.add('is-copied');
+                    window.setTimeout(function () {
+                        anchor.classList.remove('is-copied');
+                    }, 1400);
+                } catch (e) {}
             });
         }
 
@@ -404,67 +209,13 @@
                 if (!img.hasAttribute('alt')) img.setAttribute('alt', '');
                 if (!img.hasAttribute('loading')) img.setAttribute('loading', index === 0 ? 'eager' : 'lazy');
                 if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
-                try {
-                    img.fetchPriority = index === 0 ? 'high' : 'low';
-                } catch (e) {}
                 const canonicalSrc = img.getAttribute('data-canonical-src');
-                if (canonicalSrc) {
+                if (canonicalSrc && /camo\.githubusercontent\.com/i.test(img.getAttribute('src') || '')) {
                     const parentLink = img.closest('a[href]');
-                    if (parentLink) parentLink.href = canonicalSrc;
+                    if (parentLink && /camo\.githubusercontent\.com/i.test(parentLink.href)) parentLink.href = canonicalSrc;
                     img.src = canonicalSrc;
                 }
             });
-        }
-
-        function detectCodeLanguage(container) {
-            const highlightHost = container.closest('.highlight') || container;
-            const classes = Array.from(highlightHost.classList || []);
-            for (let i = 0; i < classes.length; i++) {
-                const match = classes[i].match(/^highlight-(?:source|text)-([a-z0-9_+-]+)$/i);
-                if (match) {
-                    const raw = match[1].toLowerCase();
-                    return LANGUAGE_DISPLAY_NAMES[raw] || raw.toUpperCase();
-                }
-            }
-            const codeEl = container.querySelector('code[class*="language-"]');
-            if (codeEl) {
-                const match = codeEl.className.match(/language-([a-z0-9_+-]+)/i);
-                if (match) {
-                    const raw = match[1].toLowerCase();
-                    return LANGUAGE_DISPLAY_NAMES[raw] || raw.toUpperCase();
-                }
-            }
-            return 'CODE';
-        }
-
-        function enhanceCodeBlocks() {
-            const article = document.getElementById('postBody');
-            if (!article) return;
-
-            function decorate() {
-                const targets = article.querySelectorAll('.snippet-clipboard-content, div.highlight');
-                targets.forEach(function (box) {
-                    // 优先在 snippet-clipboard-content 挂载头栏；若为未包裹的 div.highlight 也支持
-                    if (box.classList.contains('highlight') && box.querySelector('.snippet-clipboard-content')) {
-                        return;
-                    }
-                    if (box.querySelector(':scope > .code-block-header')) return;
-                    if (!box.querySelector('pre')) return;
-
-                    const header = document.createElement('div');
-                    header.className = 'code-block-header';
-                    header.innerHTML = `<span class="code-block-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-block-lang"></span>`;
-                    header.querySelector('.code-block-lang').textContent = detectCodeLanguage(box);
-
-                    box.classList.add('has-code-header');
-                    box.insertBefore(header, box.firstChild);
-                });
-            }
-
-            decorate();
-            // 兼容 post.html 在 DOMContentLoaded 里后置生成的 snippet-clipboard-content
-            window.requestAnimationFrame(decorate);
-            window.setTimeout(decorate, 80);
         }
 
         async function copyPlainText(text) {
@@ -652,90 +403,25 @@
             article.dataset.friendsEnhanced = '1';
         }
 
-        function enhanceAboutPage() {
+        function bindAboutCopyEmail() {
             if (!root.classList.contains('site-page-about')) return;
-            const article = document.getElementById('postBody');
-            if (!article || article.dataset.aboutRepaired === '1') return;
-
-            // 注意：原始关于页 Issue 包含过时的托管文案与外部 WPS iframe，
-            // 此处将其重排为现代卡片结构；若后续更新了 Issue 正文，可移除此处覆盖。
-            const emailLink = article.querySelector('a[href^="mailto:"]');
-            const emailHref = emailLink ? emailLink.href : 'mailto:161688830@qq.com';
-            const emailText = emailLink ? emailLink.textContent.trim() : '161688830@qq.com';
-
-            const hero = document.createElement('section');
-            hero.className = 'about-hero-card';
-            hero.innerHTML = `
-                <img class="about-hero-avatar" src="${absUrl('img/avatar.webp')}" alt="CJW" width="68" height="68" loading="eager">
-                <div class="about-hero-meta">
-                    <h2>星源笔记 · CJW</h2>
-                    <p>一位热爱探索互联网的大学生，在这里记录折腾、技术笔记与生活片段。</p>
-                    <div class="about-tags">
-                        <span class="about-tag">自 2018 年秋</span>
-                        <span class="about-tag">GitHub Issues 驱动</span>
-                        <span class="about-tag">Gmeek 静态构建</span>
-                        <span class="about-tag">EdgeOne Pages</span>
-                    </div>
-                </div>
-            `;
-
-            const grid = document.createElement('div');
-            grid.className = 'about-info-grid';
-
-            const cards = [
-                ['建站历程', '始建于 2018 年秋，一路从动态程序折腾到极简纯静态架构，专注把文字和阅读体验留下来。'],
-                ['技术架构', '文章由 GitHub Issues 维护，通过 Gmeek + GitHub Actions 自动生成纯静态产物，并经 EdgeOne Pages 等多节点分发。']
-            ];
-            cards.forEach(function (item) {
-                const section = document.createElement('section');
-                section.className = 'about-info-card';
-                const heading = document.createElement('h2');
-                heading.textContent = item[0];
-                const paragraph = document.createElement('p');
-                paragraph.textContent = item[1];
-                section.append(heading, paragraph);
-                grid.appendChild(section);
-            });
-
-            const contact = document.createElement('section');
-            contact.className = 'about-info-card about-contact-card';
-            const contactHeading = document.createElement('h2');
-            contactHeading.textContent = '联系与交流';
-            const contactText = document.createElement('p');
-            contactText.append('有事交流或友链沟通，欢迎发送邮件至 ');
-            const a = document.createElement('a');
-            a.href = emailHref;
-            a.textContent = emailText;
-            contactText.append(a, '，也可以直接在下方评论区留言。');
-
-            const actions = document.createElement('div');
-            actions.className = 'about-contact-actions';
-            const copyEmailBtn = document.createElement('button');
-            copyEmailBtn.type = 'button';
-            copyEmailBtn.className = 'postCopyrightCopy';
-            copyEmailBtn.textContent = '复制邮箱地址';
-            copyEmailBtn.addEventListener('click', async function () {
-                try {
-                    await copyPlainText(emailText);
-                    copyEmailBtn.textContent = '已复制邮箱';
-                    window.setTimeout(function () {
-                        copyEmailBtn.textContent = '复制邮箱地址';
-                    }, 1800);
-                } catch (e) {
-                    copyEmailBtn.textContent = '复制失败';
-                }
-            });
-            actions.appendChild(copyEmailBtn);
-
-            contact.append(contactHeading, contactText, actions);
-            grid.appendChild(contact);
-
-            article.replaceChildren(hero, grid);
-            article.dataset.aboutRepaired = '1';
-
-            const description = '星源笔记始建于 2018 年秋，使用 Gmeek 生成静态页面，并通过 EdgeOne Pages 自动部署。';
-            document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').forEach(function (meta) {
-                meta.setAttribute('content', description);
+            document.querySelectorAll('[data-copy-email]').forEach(function (button) {
+                if (button.dataset.bound === '1') return;
+                button.dataset.bound = '1';
+                button.addEventListener('click', async function () {
+                    const email = button.getAttribute('data-copy-email') || '';
+                    if (!email) return;
+                    try {
+                        await copyPlainText(email);
+                        const original = button.textContent;
+                        button.textContent = '已复制邮箱';
+                        window.setTimeout(function () {
+                            button.textContent = original;
+                        }, 1800);
+                    } catch (e) {
+                        button.textContent = '复制失败';
+                    }
+                });
             });
         }
 
@@ -968,107 +654,7 @@
             });
         }
 
-        /* ==================== 页脚整理、赞助商胶囊、低调 RSS ==================== */
-
-        function organizeFooterRows() {
-            const footer = document.getElementById('footer');
-            if (!footer) return;
-
-            let serviceRow = footer.querySelector('.footer-service-row');
-            if (!serviceRow) {
-                serviceRow = document.createElement('div');
-                serviceRow.className = 'footer-service-row';
-                footer.insertBefore(serviceRow, footer.firstChild);
-            }
-
-            let metaRow = footer.querySelector('.footer-meta-row');
-            if (!metaRow) {
-                metaRow = document.createElement('div');
-                metaRow.className = 'footer-meta-row';
-                footer.insertBefore(metaRow, serviceRow.nextSibling);
-            }
-
-            const sponsor = footer.querySelector('.sponsor-info');
-            const copyright = footer.querySelector('#footer1');
-            const details = footer.querySelector('#footer2');
-            if (sponsor) serviceRow.appendChild(sponsor);
-            if (copyright) metaRow.appendChild(copyright);
-            if (details) metaRow.appendChild(details);
-
-            // 在页脚低调提供 RSS 订阅入口
-            if (details && !footer.querySelector('.footer-rss-link')) {
-                const sep = document.createElement('span');
-                sep.textContent = ' • ';
-                const rssLink = document.createElement('a');
-                rssLink.className = 'footer-rss-link';
-                rssLink.href = absUrl('rss.xml');
-                rssLink.target = '_blank';
-                rssLink.rel = 'noopener noreferrer';
-                rssLink.title = 'RSS 订阅';
-                rssLink.setAttribute('aria-label', 'RSS 订阅');
-                rssLink.textContent = 'RSS';
-                details.append(sep, rssLink);
-            }
-        }
-
-        function insertSponsorInfo() {
-            const footer = document.getElementById('footer');
-            if (!footer || footer.querySelector('.sponsor-info')) {
-                organizeFooterRows();
-                return;
-            }
-
-            const sponsorLogoUrl = absUrl('img/logo.png');
-            const kuocaiLogoUrl = 'https://jg.kuocai.net/public/assets/aurora/kuocai.svg';
-            const kuocaiHref = 'https://yun.kuocai.net/league?ref=fd4f051a4d2445348b60b689788adf4f';
-
-            const sponsorInfo = document.createElement('div');
-            sponsorInfo.className = 'sponsor-info';
-            sponsorInfo.innerHTML = `本站由 <a class="sponsor-badge" target="_blank" rel="noopener noreferrer" href="https://www.upyun.com/?utm_source=lianmeng&utm_medium=referral" title="又拍云"><img class="sponsor-logo" src="${sponsorLogoUrl}" alt="又拍云" loading="lazy" decoding="async"></a> <a class="sponsor-badge" target="_blank" rel="noopener noreferrer" href="${kuocaiHref}" title="括彩云"><img class="sponsor-logo" src="${kuocaiLogoUrl}" alt="括彩云" loading="lazy" decoding="async"></a> 提供 CDN 加速 / 云存储服务`;
-            footer.insertBefore(sponsorInfo, footer.firstChild);
-            organizeFooterRows();
-        }
-
-        /* ==================== 标签页、归档页、外链、返回顶部、浮层避让 ==================== */
-
-        function localizeTagPage() {
-            if (!root.classList.contains('site-page-tag')) return;
-            const heading = document.querySelector('.tagTitle');
-            const input = document.getElementById('siteSearch');
-            const labels = document.getElementById('taglabel');
-            if (heading && /^Loading/i.test(heading.textContent.trim())) heading.textContent = '正在加载文章索引…';
-            if (input) input.placeholder = '搜索标题、摘要或标签…';
-
-            function update() {
-                if (!labels) return;
-                labels.querySelectorAll('button[data-label="All"]').forEach(function (button) {
-                    const textNode = Array.from(button.childNodes).find(function (node) { return node.nodeType === Node.TEXT_NODE; });
-                    if (textNode) textNode.nodeValue = '全部 ';
-                });
-                enhanceListItems();
-            }
-
-            update();
-            if ('MutationObserver' in window) {
-                const observer = new MutationObserver(update);
-                if (labels) observer.observe(labels, { childList: true, subtree: true });
-                const content = document.getElementById('content');
-                if (content) observer.observe(content, { childList: true, subtree: true });
-            }
-        }
-
-        function enhanceArchiveCounts() {
-            if (!root.classList.contains('site-page-archive')) return;
-            document.querySelectorAll('section[aria-labelledby]').forEach(function (section) {
-                const heading = section.querySelector('.archiveYear');
-                const list = section.querySelector('.archiveList');
-                if (!heading || !list || heading.querySelector('.archiveCount')) return;
-                const count = document.createElement('span');
-                count.className = 'archiveCount';
-                count.textContent = `${list.querySelectorAll(':scope > li').length} 篇`;
-                heading.appendChild(count);
-            });
-        }
+        /* ==================== 外链安全、返回顶部、浮层避让 ==================== */
 
         function improveExternalLinks() {
             document.querySelectorAll('.markdown-body a[href^="http"]').forEach(function (link) {
@@ -1088,13 +674,6 @@
                 relTokens.add('noreferrer');
                 link.setAttribute('rel', Array.from(relTokens).join(' '));
             });
-        }
-
-        function localizeCommentLoader() {
-            const button = document.getElementById('twikooLoadButton');
-            if (button && (button.textContent.trim() === '加载评论' || button.textContent.trim() === '评论')) {
-                button.textContent = '加载评论区';
-            }
         }
 
         function ensureBackToTopButton() {
@@ -1154,24 +733,17 @@
         ensureGlassShell();
         ensureSkipLink();
         ensureImageDimensions();
-        arrangeHomeHero();
         enhanceNavigation();
-        enhanceListItems();
-        buildHomeFilterBar();
-        normalizeArticleHeadingLevels();
+        bindHomeFilterBar();
+        bindHeadingAnchors();
         optimizeArticleImages();
-        enhanceCodeBlocks();
         enhancePostCopyright();
         ensureDesktopReadingProgress();
         enhanceFriendLinks();
-        enhanceAboutPage();
-        localizeTagPage();
-        enhanceArchiveCounts();
-        localizeCommentLoader();
+        bindAboutCopyEmail();
         bindSearchShortcuts();
 
         runWhenIdle([
-            insertSponsorInfo,
             improveExternalLinks,
             ensureBackToTopButton,
             manageFloatingControls

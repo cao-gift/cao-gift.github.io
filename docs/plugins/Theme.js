@@ -1,22 +1,12 @@
 (function defineSiteRuntimeConfig() {
-    const assetVersion = '20261218-1';
+    const assetVersion = '20261218-2';
     const defaults = {
         assetVersion,
-        mobileBreakpoint: 720,
-        background: {
-            desktopImageSmall: '/img/电脑2-1280.webp',
-            desktopImageLarge: '/img/电脑2-1920.webp',
-            desktopImageSmallMaxWidth: 1280,
-            mobileImageSmall: '/img/手机1-720.webp',
-            mobileImageLarge: '/img/手机1-1080.webp',
-            mobileImageSmallMaxWidth: 480
-        }
+        mobileBreakpoint: 720
     };
     const current = window.SiteRuntimeConfig || {};
 
-    window.SiteRuntimeConfig = Object.assign({}, defaults, current, {
-        background: Object.assign({}, defaults.background, current.background || {})
-    });
+    window.SiteRuntimeConfig = Object.assign({}, defaults, current);
 })();
 
 (function earlySiteBoot() {
@@ -24,79 +14,45 @@
     window.__siteEarlyBootReady = true;
 
     const root = document.documentElement;
-    // 统一锁定亮透奶油浅色模式，消除系统深色模式残留干扰
     root.setAttribute('data-color-mode', 'light');
 
-    // 提前在 <head> 阶段标记页面类型，消除首屏外壳宽度与背景跳变
+    // 若页面未由模板预设页面类型 class（如 404 或旧产物），兜底补充
     const pathname = window.location.pathname || '/';
-    const isHome = pathname === '/' || pathname.includes('/index.html') || /\/page\d+\.html$/.test(pathname);
-    const isArticle = pathname.includes('/post/');
-    const isLink = pathname.includes('/link.html');
-    const isAbout = pathname.includes('/about.html');
-    const isSingle = isLink || isAbout;
-    const isTag = pathname.includes('/tag');
-    const isArchive = pathname.includes('/archive.html');
+    if (!/\bsite-page-/.test(root.className)) {
+        const isHome = pathname === '/' || pathname.includes('/index.html') || /\/page\d+\.html$/.test(pathname);
+        const isArticle = pathname.includes('/post/');
+        const isLink = pathname.includes('/link.html');
+        const isAbout = pathname.includes('/about.html');
+        const isSingle = isLink || isAbout;
+        const isTag = pathname.includes('/tag');
+        const isArchive = pathname.includes('/archive.html');
 
-    root.classList.toggle('site-page-home', isHome);
-    root.classList.toggle('site-page-article', isArticle);
-    root.classList.toggle('site-page-single', isSingle);
-    root.classList.toggle('site-page-link', isLink);
-    root.classList.toggle('site-page-about', isAbout);
-    root.classList.toggle('site-page-tag', isTag);
-    root.classList.toggle('site-page-archive', isArchive);
-
-    const config = window.SiteRuntimeConfig;
-    const mobileBreakpoint = config.mobileBreakpoint;
-    const currentScript = document.currentScript;
-    const themeSrc = currentScript && currentScript.src
-        ? currentScript.src
-        : '/plugins/Theme.js';
-    const themeUrl = new URL(themeSrc, window.location.href);
-    const siteRoot = new URL('..', themeUrl.href).href;
-
-    function absUrl(relPath) {
-        return new URL(relPath.replace(/^\//, ''), siteRoot).href;
+        root.classList.toggle('site-page-home', isHome);
+        root.classList.toggle('site-page-article', isArticle);
+        root.classList.toggle('site-page-single', isSingle);
+        root.classList.toggle('site-page-link', isLink);
+        root.classList.toggle('site-page-about', isAbout);
+        root.classList.toggle('site-page-tag', isTag);
+        root.classList.toggle('site-page-archive', isArchive);
     }
 
-    const bgImageDesktop = absUrl(
-        window.innerWidth <= config.background.desktopImageSmallMaxWidth
-            ? config.background.desktopImageSmall
-            : config.background.desktopImageLarge
-    );
-    const bgImageMobile = absUrl(
-        window.innerWidth <= config.background.mobileImageSmallMaxWidth
-            ? config.background.mobileImageSmall
-            : config.background.mobileImageLarge
-    );
+    const config = window.SiteRuntimeConfig;
+    const currentScript = document.currentScript || document.querySelector('script[src*="Theme"]');
+    const themeSrc = currentScript && currentScript.src
+        ? currentScript.src
+        : '/plugins/Theme.min.js';
+    const themeUrl = new URL(themeSrc, window.location.href);
 
-    // 若页面尚未通过 allHead 注入 theme.css（兼容旧产物），自动补齐
-    if (!document.querySelector('link[href*="theme.css"]')) {
+    // 若页面尚未通过 allHead 注入 theme.min.css / theme.css，自动兜底补齐
+    if (!document.querySelector('link[href*="theme.min.css"], link[href*="theme.css"]')) {
         const cssLink = document.createElement('link');
         cssLink.id = 'site-theme-stylesheet';
         cssLink.rel = 'stylesheet';
-        const cssUrl = new URL('theme.css', themeUrl.href);
+        const cssName = /\.min\.js$/i.test(themeUrl.pathname) ? 'theme.min.css' : 'theme.css';
+        const cssUrl = new URL(cssName, themeUrl.href);
         cssUrl.searchParams.set('v', config.assetVersion);
         cssLink.href = cssUrl.href;
         (document.head || root).appendChild(cssLink);
-    }
-
-    // 仅注入动态响应式背景图，避免与 theme.css 重复定义
-    if (!document.getElementById('site-early-theme-style')) {
-        const style = document.createElement('style');
-        style.id = 'site-early-theme-style';
-        style.textContent = `
-            html {
-                background: url("${bgImageDesktop}") no-repeat center center fixed;
-                background-size: cover;
-            }
-            @media (max-width: ${mobileBreakpoint}px) {
-                html {
-                    background-image: url("${bgImageMobile}");
-                    background-attachment: scroll;
-                }
-            }
-        `;
-        (document.head || root).appendChild(style);
     }
 
     if (document.getElementById('site-theme-runtime')) return;
@@ -108,7 +64,7 @@
     const runtimeUrl = new URL(runtimeName, themeUrl.href);
     runtimeUrl.searchParams.set('v', config.assetVersion);
     runtime.src = runtimeUrl.href;
-    runtime.async = false;
+    runtime.defer = true;
     runtime.addEventListener('load', function () {
         root.setAttribute('data-theme-runtime', 'loaded');
     }, { once: true });
