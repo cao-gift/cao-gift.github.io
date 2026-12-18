@@ -5,16 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <link href='/plugins/primer.css?v=20260717-1' rel='stylesheet' />
-    <script src='/plugins/Theme.min.js?v=20261007-3'></script>
+    <link href='/plugins/theme.css?v=20261218-1' rel='stylesheet' /><script src='/plugins/Theme.min.js?v=20261218-1'></script>
     <link rel="icon" href="/img/avatar.webp">
     <link rel="canonical" href="https://blog.freeblock.cn/archive.html">
     <link rel="alternate" type="application/rss+xml" title="星源笔记 RSS" href="https://blog.freeblock.cn/rss.xml">
     <meta name="robots" content="index,follow">
     <link rel="manifest" href="https://blog.freeblock.cn/manifest.webmanifest">
-    <meta name="theme-color" content="#0969da"><script>
-        let theme = localStorage.getItem("meek_theme") || "auto";
-        document.documentElement.setAttribute("data-color-mode", theme);
-    </script>
+    <meta name="theme-color" content="#f8f4ec">
 <meta name="description" content="星源笔记 归档">
 <meta property="og:title" content="星源笔记 - 归档">
 <meta property="og:description" content="一位热爱探索互联网的大学生">
@@ -61,16 +58,19 @@
 <div class="title-right">
     <nav class="site-navigation" aria-label="站点导航">
     
-    <a href="https://blog.freeblock.cn" id="buttonHome" class="btn btn-invisible circle" title="首页" aria-label="首页">
+    <a href="https://blog.freeblock.cn" id="buttonHome" class="btn btn-invisible circle has-nav-label" title="首页" aria-label="首页">
         <svg class="octicon" width="16" height="16" aria-hidden="true"><path data-nav-icon="home" fill-rule="evenodd"></path></svg>
+        <span class="nav-label">首页</span>
     </a>
     
-    <a href="https://blog.freeblock.cn/tag.html" id="buttonSearch" class="btn btn-invisible circle" title="搜索" aria-label="搜索">
+    <a href="https://blog.freeblock.cn/tag.html" id="buttonSearch" class="btn btn-invisible circle has-nav-label" title="搜索" aria-label="搜索">
         <svg class="octicon" width="16" height="16" aria-hidden="true"><path data-nav-icon="search" fill-rule="evenodd"></path></svg>
+        <span class="nav-label">搜索</span>
     </a>
     
-    <a href="https://blog.freeblock.cn/archive.html" id="buttonArchive" class="btn btn-invisible circle is-current" title="归档" aria-label="归档" aria-current="page">
+    <a href="https://blog.freeblock.cn/archive.html" id="buttonArchive" class="btn btn-invisible circle has-nav-label is-current" title="归档" aria-label="归档" aria-current="page">
         <svg class="octicon" width="16" height="16" aria-hidden="true"><path data-nav-icon="archive" fill-rule="evenodd"></path></svg>
+        <span class="nav-label">归档</span>
     </a>
     
     
@@ -127,7 +127,7 @@
 </main>
         <footer id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://blog.freeblock.cn">星源笔记</a></div>
 <div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鲁ICP备2024101898号-1</a> • </span>
-    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank" rel="noopener noreferrer">Gmeek</a></span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank" rel="noopener noreferrer">Gmeek</a></span><span> • </span><a class="footer-rss-link" href="https://blog.freeblock.cn/rss.xml" target="_blank" rel="noopener noreferrer" title="RSS 订阅" aria-label="RSS 订阅">RSS</a>
 </div>
 
 <script>
@@ -149,48 +149,7 @@ document.querySelectorAll('[data-nav-icon]').forEach(function(path){
     path.setAttribute('d',IconList[name] || IconList.link || '');
 });
 
-let themeSettings={
-    "dark": ["dark","moon","#00f0ff","dark-blue"],
-    "light": ["light","sun","#ff5000","github-light"],
-    "auto": ["auto","sync","","preferred-color-scheme"]
-};
-function changeTheme(mode, icon, color, utheme){
-    document.documentElement.setAttribute("data-color-mode",mode);
-    const themeSwitch=document.getElementById("themeSwitch");
-    if(themeSwitch){
-        themeSwitch.setAttribute("d",IconList[icon]);
-        if(themeSwitch.parentNode)themeSwitch.parentNode.style.color=color;
-        const themeControl=themeSwitch.closest("button, a");
-        const modeNames={dark:"深色",light:"浅色",auto:"跟随系统"};
-        if(themeControl){
-            themeControl.setAttribute("aria-label","切换主题，当前："+modeNames[mode]);
-            themeControl.setAttribute("title","切换主题，当前："+modeNames[mode]);
-        }
-    }
-    const themeColor=document.querySelector('meta[name="theme-color"]');
-    if(themeColor){
-        const systemDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
-        themeColor.content=(mode==='dark'||(mode==='auto'&&systemDark)) ? '#0f172a' : "#0969da";
-    }
-}
-function modeSwitch(){
-    let currentMode=document.documentElement.getAttribute('data-color-mode');
-    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
-    localStorage.setItem("meek_theme", newMode);
-    if(themeSettings[newMode]){
-        changeTheme(...themeSettings[newMode]);
-    }
-}
-if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-if(window.matchMedia){
-    const colorSchemeQuery=window.matchMedia('(prefers-color-scheme: dark)');
-    const handleColorSchemeChange=()=>{
-        if(document.documentElement.getAttribute('data-color-mode')==='auto')changeTheme(...themeSettings.auto);
-    };
-    if(colorSchemeQuery.addEventListener)colorSchemeQuery.addEventListener('change',handleColorSchemeChange);
-    else if(colorSchemeQuery.addListener)colorSchemeQuery.addListener(handleColorSchemeChange);
-}
-console.log("\n %c Gmeek f1bf56a6eaf1369160065d832ccf3995f56b25e6 https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek 2c4ffab2a8ec6e88c1ad4feb587ac7b3b516b0ca https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 
 if('serviceWorker' in navigator){
     window.addEventListener('load',async()=>{

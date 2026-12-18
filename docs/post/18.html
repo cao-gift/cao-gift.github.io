@@ -5,16 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <link href='/plugins/primer.css?v=20260717-1' rel='stylesheet' />
-    <script src='/plugins/Theme.min.js?v=20261007-3'></script>
+    <link href='/plugins/theme.css?v=20261218-1' rel='stylesheet' /><script src='/plugins/Theme.min.js?v=20261218-1'></script>
     <link rel="icon" href="/img/avatar.webp">
     <link rel="canonical" href="https://blog.freeblock.cn/post/18.html">
     <link rel="alternate" type="application/rss+xml" title="星源笔记 RSS" href="https://blog.freeblock.cn/rss.xml">
     <meta name="robots" content="index,follow">
     <link rel="manifest" href="https://blog.freeblock.cn/manifest.webmanifest">
-    <meta name="theme-color" content="#0969da"><script>
-        let theme = localStorage.getItem("meek_theme") || "auto";
-        document.documentElement.setAttribute("data-color-mode", theme);
-    </script>
+    <meta name="theme-color" content="#f8f4ec">
 <meta name="description" content="Markdown 是一种轻量级标记语言，它允许人们使用易读易写的纯文本格式编写文档，然后转换成结构化的HTML代码。">
 <meta name="author" content="CJW">
 <meta property="og:title" content="Markdown介绍及基本语法">
@@ -34,7 +31,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "CJW"}, "dateModified": "2024-07-16T09:20:49Z", "datePublished": "2024-07-16T08:26:27Z", "description": "Markdown \u662f\u4e00\u79cd\u8f7b\u91cf\u7ea7\u6807\u8bb0\u8bed\u8a00\uff0c\u5b83\u5141\u8bb8\u4eba\u4eec\u4f7f\u7528\u6613\u8bfb\u6613\u5199\u7684\u7eaf\u6587\u672c\u683c\u5f0f\u7f16\u5199\u6587\u6863\uff0c\u7136\u540e\u8f6c\u6362\u6210\u7ed3\u6784\u5316\u7684HTML\u4ee3\u7801\u3002", "headline": "Markdown\u4ecb\u7ecd\u53ca\u57fa\u672c\u8bed\u6cd5", "image": "https://blog.freeblock.cn/img/avatar.webp", "mainEntityOfPage": {"@id": "https://blog.freeblock.cn/post/18.html", "@type": "WebPage"}, "publisher": {"@type": "Organization", "logo": {"@type": "ImageObject", "url": "https://blog.freeblock.cn/img/avatar.webp"}, "name": "\u661f\u6e90\u7b14\u8bb0"}}</script>
 
 <title>Markdown介绍及基本语法</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
 
 
     <style>
@@ -99,16 +96,19 @@
 <div class="title-right">
     <nav class="site-navigation" aria-label="站点导航">
     
-    <a href="https://blog.freeblock.cn" id="buttonHome" class="btn btn-invisible circle" title="首页" aria-label="首页">
+    <a href="https://blog.freeblock.cn" id="buttonHome" class="btn btn-invisible circle has-nav-label" title="首页" aria-label="首页">
         <svg class="octicon" width="16" height="16" aria-hidden="true"><path data-nav-icon="home" fill-rule="evenodd"></path></svg>
+        <span class="nav-label">首页</span>
     </a>
     
-    <a href="https://blog.freeblock.cn/tag.html" id="buttonSearch" class="btn btn-invisible circle" title="搜索" aria-label="搜索">
+    <a href="https://blog.freeblock.cn/tag.html" id="buttonSearch" class="btn btn-invisible circle has-nav-label" title="搜索" aria-label="搜索">
         <svg class="octicon" width="16" height="16" aria-hidden="true"><path data-nav-icon="search" fill-rule="evenodd"></path></svg>
+        <span class="nav-label">搜索</span>
     </a>
     
-    <a href="https://blog.freeblock.cn/archive.html" id="buttonArchive" class="btn btn-invisible circle" title="归档" aria-label="归档">
+    <a href="https://blog.freeblock.cn/archive.html" id="buttonArchive" class="btn btn-invisible circle has-nav-label" title="归档" aria-label="归档">
         <svg class="octicon" width="16" height="16" aria-hidden="true"><path data-nav-icon="archive" fill-rule="evenodd"></path></svg>
+        <span class="nav-label">归档</span>
     </a>
     
     
@@ -235,7 +235,18 @@ print("Hello World")<br>
 <div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p><p>根据不同的解析器或平台（如 Github），还可能支持额外的功能或语法。详见<a href="https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Github Markdown语法官方文档</a></p>
 </div>
 </article>
-<div style="font-size:small;margin-top:8px;float:right;">❤️ 转载文章请注明出处，谢谢！❤️</div>
+
+<aside class="postCopyright" aria-label="版权声明">
+    <div class="postCopyrightHeader">
+        <span class="postCopyrightTitle">❤️ 转载文章请注明出处，谢谢！❤️</span>
+        <button type="button" class="postCopyrightCopy">复制本文链接</button>
+    </div>
+    <div class="postCopyrightMeta">
+        <span>作者：CJW</span>
+        <span>链接：<a class="postCopyrightLink" href="https://blog.freeblock.cn/post/18.html">https://blog.freeblock.cn/post/18.html</a></span>
+    </div>
+</aside>
+
 
 <nav class="postNavigation" aria-label="文章导航">
     <div><a class="previousPost" rel="prev" href="https://blog.freeblock.cn/post/4.html"><span class="postNavigationLabel">上一篇</span><span class="postNavigationTitle">世界，你好</span></a></div>
@@ -257,7 +268,7 @@ print("Hello World")<br>
 </main>
         <footer id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://blog.freeblock.cn">星源笔记</a></div>
 <div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鲁ICP备2024101898号-1</a> • </span>
-    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank" rel="noopener noreferrer">Gmeek</a></span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank" rel="noopener noreferrer">Gmeek</a></span><span> • </span><a class="footer-rss-link" href="https://blog.freeblock.cn/rss.xml" target="_blank" rel="noopener noreferrer" title="RSS 订阅" aria-label="RSS 订阅">RSS</a>
 </div>
 
 <script>
@@ -279,48 +290,7 @@ document.querySelectorAll('[data-nav-icon]').forEach(function(path){
     path.setAttribute('d',IconList[name] || IconList.link || '');
 });
 
-let themeSettings={
-    "dark": ["dark","moon","#00f0ff","dark-blue"],
-    "light": ["light","sun","#ff5000","github-light"],
-    "auto": ["auto","sync","","preferred-color-scheme"]
-};
-function changeTheme(mode, icon, color, utheme){
-    document.documentElement.setAttribute("data-color-mode",mode);
-    const themeSwitch=document.getElementById("themeSwitch");
-    if(themeSwitch){
-        themeSwitch.setAttribute("d",IconList[icon]);
-        if(themeSwitch.parentNode)themeSwitch.parentNode.style.color=color;
-        const themeControl=themeSwitch.closest("button, a");
-        const modeNames={dark:"深色",light:"浅色",auto:"跟随系统"};
-        if(themeControl){
-            themeControl.setAttribute("aria-label","切换主题，当前："+modeNames[mode]);
-            themeControl.setAttribute("title","切换主题，当前："+modeNames[mode]);
-        }
-    }
-    const themeColor=document.querySelector('meta[name="theme-color"]');
-    if(themeColor){
-        const systemDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
-        themeColor.content=(mode==='dark'||(mode==='auto'&&systemDark)) ? '#0f172a' : "#0969da";
-    }
-}
-function modeSwitch(){
-    let currentMode=document.documentElement.getAttribute('data-color-mode');
-    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
-    localStorage.setItem("meek_theme", newMode);
-    if(themeSettings[newMode]){
-        changeTheme(...themeSettings[newMode]);
-    }
-}
-if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-if(window.matchMedia){
-    const colorSchemeQuery=window.matchMedia('(prefers-color-scheme: dark)');
-    const handleColorSchemeChange=()=>{
-        if(document.documentElement.getAttribute('data-color-mode')==='auto')changeTheme(...themeSettings.auto);
-    };
-    if(colorSchemeQuery.addEventListener)colorSchemeQuery.addEventListener('change',handleColorSchemeChange);
-    else if(colorSchemeQuery.addListener)colorSchemeQuery.addListener(handleColorSchemeChange);
-}
-console.log("\n %c Gmeek f1bf56a6eaf1369160065d832ccf3995f56b25e6 https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek 2c4ffab2a8ec6e88c1ad4feb587ac7b3b516b0ca https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 
 if('serviceWorker' in navigator){
     window.addEventListener('load',async()=>{
@@ -521,7 +491,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 </script>
-<script src='/plugins/ArticleTOC.js?v=20261005-1'></script><script src='/plugins/lightbox.js?v=20260930-1'></script><script>document.querySelectorAll('a').forEach(anchor => {const img = anchor.querySelector('img');if (img && img.hasAttribute('data-canonical-src')) {const canonicalSrc = img.getAttribute('data-canonical-src');anchor.setAttribute('href', canonicalSrc);img.setAttribute('src', canonicalSrc);}});</script>
+<script src='/plugins/ArticleTOC.js?v=20261218-1'></script><script src='/plugins/lightbox.js?v=20260930-1'></script>
 
 </body>
 </html>

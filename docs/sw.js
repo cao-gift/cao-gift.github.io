@@ -1,8 +1,8 @@
-const SHELL_CACHE_NAME = "gmeek-a92c94ff4f6a";
+const SHELL_CACHE_NAME = "gmeek-5afe56483bb3";
 const RUNTIME_CACHE_NAME = SHELL_CACHE_NAME + '-runtime';
 const CACHE_PREFIX = 'gmeek-';
 const RUNTIME_CACHE_LIMIT = 60;
-const PRECACHE_URLS = ["/", "/img/avatar.webp", "/index.html", "/manifest.webmanifest", "/plugins/Theme.min.js?v=20261007-3", "/plugins/ThemeRuntime.min.js?v=20261007-3", "/plugins/primer.css?v=20260717-1"];
+const PRECACHE_URLS = ["/", "/img/avatar.webp", "/index.html", "/manifest.webmanifest", "/plugins/Theme.min.js?v=20261218-1", "/plugins/ThemeRuntime.min.js?v=20261218-1", "/plugins/primer.css?v=20260717-1", "/plugins/theme.css?v=20261218-1"];
 const HOME_URL = "/";
 
 async function trimRuntimeCache() {

@@ -6,7 +6,7 @@
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0969da",
+  "theme_color": "#f8f4ec",
   "icons": [
     {
       "src": "/img/avatar.webp",
