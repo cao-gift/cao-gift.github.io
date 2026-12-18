@@ -1,5 +1,5 @@
 (function defineSiteRuntimeConfig() {
-    const assetVersion = '20261218-2';
+    const assetVersion = '20261218-3';
     const defaults = {
         assetVersion,
         mobileBreakpoint: 720

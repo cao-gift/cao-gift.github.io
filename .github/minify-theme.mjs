@@ -18,14 +18,19 @@ const cssBundles = [
     ['theme.css', 'theme.min.css'],
 ];
 
-function runNpx(args, errorMessage) {
+function quoteWinArg(arg) {
+    return /[\s"&|<>^()]/.test(arg) ? `"${arg.replace(/"/g, '\\"')}"` : arg;
+}
+
+function runNpx(args, errorMessage, extraEnv = {}) {
+    const env = { ...process.env, ...extraEnv };
     const result = process.platform === 'win32'
         ? spawnSync(
             process.env.ComSpec || 'cmd.exe',
-            ['/d', '/s', '/c', ['npx', ...args].join(' ')],
-            { cwd: projectRoot, encoding: 'utf8' },
+            ['/d', '/s', '/c', ['npx', ...args].map(quoteWinArg).join(' ')],
+            { cwd: projectRoot, encoding: 'utf8', env },
         )
-        : spawnSync('npx', args, { cwd: projectRoot, encoding: 'utf8' });
+        : spawnSync('npx', args, { cwd: projectRoot, encoding: 'utf8', env });
     if (result.status !== 0) {
         throw result.error || new Error(result.stderr || result.stdout || errorMessage);
     }
@@ -57,9 +62,12 @@ for (const [sourceName, targetName] of cssBundles) {
         '--yes',
         `lightningcss-cli@${lightningcssVersion}`,
         '--minify',
+        '--browserslist',
         source,
         '-o', target,
-    ], `${sourceName} 压缩失败`);
+    ], `${sourceName} 压缩失败`, {
+        BROWSERSLIST: 'safari >= 15, ios_saf >= 15, chrome >= 90, firefox >= 103',
+    });
     const [sourceInfo, targetInfo] = await Promise.all([stat(source), stat(target)]);
     if (!targetInfo.size || targetInfo.size >= sourceInfo.size) {
         throw new Error(`${targetName} 未获得有效压缩结果`);
