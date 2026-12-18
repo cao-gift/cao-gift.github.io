@@ -1,0 +1,42 @@
+name: 站点质量巡检
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["构建博客"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-audit-${{ github.repository }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Lighthouse CI 检查
+    runs-on: ubuntu-24.04
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - name: 检出最新产物
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: 配置 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 运行 Lighthouse CI
+        run: npx --yes @lhci/cli@0.15.1 autorun --config=.github/lighthouserc.json
+
+      - name: 上传 Lighthouse 报告
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: site-lighthouse-report
+          path: .lighthouseci-report/
+          if-no-files-found: warn
+          retention-days: 14

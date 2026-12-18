@@ -75,6 +75,7 @@ jobs:
           restore-keys: |
             gmeek-v2-${{ runner.os }}-${{ github.repository_id }}-${{ hashFiles('.gmeek/requirements.txt') }}-${{ steps.generator.outputs.ref }}-
             gmeek-v2-${{ runner.os }}-${{ github.repository_id }}-${{ hashFiles('.gmeek/requirements.txt') }}-
+            gmeek-v2-${{ runner.os }}-${{ github.repository_id }}-
 
       - name: 安装依赖
         run: python -m pip install -r .gmeek/requirements.txt

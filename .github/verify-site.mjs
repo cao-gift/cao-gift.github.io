@@ -55,6 +55,7 @@ const htmlPages = (await readdir(docs, { recursive: true }))
         || relative === 'archive.html'
         || (config.singlePage || []).some((label) => relative === `${label}.html`)
         || /^page\d+\.html$/.test(relative)
+        || /^tag\/[^/]+\.html$/.test(relative)
         || /^post\/[^/]+\.html$/.test(relative));
 for (const relative of htmlPages) {
     assertGeneratedDocument(relative, await readFile(path.join(docs, relative), 'utf8'));
@@ -66,17 +67,17 @@ if (!tagHtml.includes("addEventListener('hashchange',applyLocationState)")) thro
 const postPage = htmlPages.find((relative) => relative.startsWith('post/'));
 if (!postPage) throw new Error('No generated article page found.');
 const postHtml = await readFile(path.join(docs, postPage), 'utf8');
-if (!postHtml.includes('postNavigationLabel') || !postHtml.includes('postNavigationTitle')) {
-    throw new Error(`Generated article navigation is stale: docs/${postPage}`);
+if (!postHtml.includes('class="postHeader') || !postHtml.includes('postNavigationLabel') || !postHtml.includes('postNavigationTitle')) {
+    throw new Error(`Generated article structure is stale: docs/${postPage}`);
 }
 
 const themeSource = await readFile(path.join(root, 'static', 'plugins', 'Theme.js'), 'utf8');
 const assetVersion = themeSource.match(/const assetVersion = '([^']+)'/)?.[1];
 if (!assetVersion) throw new Error('Theme.js is missing its assetVersion.');
 if (!String(config.allHead).includes(`/plugins/Theme.min.js?v=${assetVersion}`)) throw new Error('allHead Theme version differs from Theme.js assetVersion.');
-if (!String(config.allHead).includes(`/plugins/theme.css?v=${assetVersion}`)) throw new Error('allHead theme.css version differs from Theme.js assetVersion.');
+if (!String(config.allHead).includes(`/plugins/theme.min.css?v=${assetVersion}`)) throw new Error('allHead theme.min.css version differs from Theme.js assetVersion.');
 if (!(config.pwaAssets || []).includes(`/plugins/ThemeRuntime.min.js?v=${assetVersion}`)) throw new Error('PWA ThemeRuntime version differs from Theme.js assetVersion.');
-if (!(config.pwaAssets || []).includes(`/plugins/theme.css?v=${assetVersion}`)) throw new Error('PWA theme.css version differs from Theme.js assetVersion.');
+if (!(config.pwaAssets || []).includes(`/plugins/theme.min.css?v=${assetVersion}`)) throw new Error('PWA theme.min.css version differs from Theme.js assetVersion.');
 const sourceAssets = await inventory(path.join(root, 'static'));
 const files = await inventory(docs);
 delete files['build.json'];

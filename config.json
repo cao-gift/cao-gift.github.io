@@ -2,7 +2,11 @@
   "title": "星源笔记",
   "subTitle": "一位热爱探索互联网的大学生",
   "avatarUrl": "/img/avatar.webp",
-  "GMEEK_VERSION": "2c4ffab2a8ec6e88c1ad4feb587ac7b3b516b0ca",
+  "faviconUrl": "/img/avatar.webp",
+  "faviconSvg": "/img/favicon.svg",
+  "appleTouchIcon": "/img/apple-touch-icon.png",
+  "ogImage": "/img/og-cover.png",
+  "GMEEK_VERSION": "b5b6c498d48929908afa725b439407ae966cee48",
   "displayTitle": "CJW",
   "author": "CJW",
   "homeUrl": "https://blog.freeblock.cn",
@@ -10,6 +14,10 @@
     "link",
     "about"
   ],
+  "navLabelMap": {
+    "友情链接": "友链"
+  },
+  "footerSponsorHtml": "本站由 <a class=\"sponsor-badge\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.upyun.com/?utm_source=lianmeng&utm_medium=referral\" title=\"又拍云\"><img class=\"sponsor-logo\" src=\"/img/logo.png\" alt=\"又拍云\" width=\"68\" height=\"15\" loading=\"lazy\" decoding=\"async\"></a> <a class=\"sponsor-badge\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://yun.kuocai.net/league?ref=fd4f051a4d2445348b60b689788adf4f\" title=\"括彩云\"><img class=\"sponsor-logo\" src=\"/img/kuocai.svg\" alt=\"括彩云\" width=\"68\" height=\"15\" loading=\"lazy\" decoding=\"async\"></a> 提供 CDN 加速 / 云存储服务",
   "startSite": "08/16/2018",
   "filingNum": "鲁ICP备2024101898号-1",
   "yearColorList": [
@@ -25,24 +33,47 @@
   "showPostSource": 0,
   "needComment": 1,
   "twikooEnvId": "https://twikoo.freeblock.cn",
-  "twikooCDN": "https://cdn.jsdelivr.net/npm/twikoo@1.7.24/dist/twikoo.min.js",
+  "twikooCDN": "/plugins/twikoo.min.js?v=1.7.24",
   "draftLabel": "草稿",
   "readingWordsPerMinute": 400,
   "relatedPostsNum": 3,
   "archivePage": 1,
+  "rssFullContent": 1,
+  "articleFontSubset": 1,
+  "articleFontFamily": "LXGW WenKai Screen",
   "email": "3514088137@qq.com",
   "pwa": 1,
   "pwaRecentPosts": 0,
   "pwaAssets": [
-    "/plugins/theme.css?v=20261218-1",
-    "/plugins/ThemeRuntime.min.js?v=20261218-1"
+    "/plugins/theme.min.css?v=20261218-2",
+    "/plugins/ThemeRuntime.min.js?v=20261218-2"
   ],
-  "pwaIcon": "/img/avatar.webp",
-  "pwaIconSizes": "957x957",
+  "pwaIcon": "/img/icon-512.png",
+  "pwaIconSizes": "512x512",
+  "pwaIcons": [
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
   "themeColor": "#f8f4ec",
   "backgroundColor": "#ffffff",
   "bottomText": "❤️ 转载文章请注明出处，谢谢！❤️",
   "primerCSS": "<link href='/plugins/primer.css?v=20260717-1' rel='stylesheet' />",
-  "script": "<script src='/plugins/ArticleTOC.js?v=20261218-1'></script><script src='/plugins/lightbox.js?v=20260930-1'></script>",
-  "allHead": "<link href='/plugins/theme.css?v=20261218-1' rel='stylesheet' /><script src='/plugins/Theme.min.js?v=20261218-1'></script>"
+  "script": "<script src='/plugins/ArticleTOC.js?v=20261218-2' defer></script><script src='/plugins/lightbox.js?v=20260930-1' defer></script>",
+  "allHead": "<link rel='preload' as='image' type='image/avif' href='/img/电脑2-1920.avif' media='(min-width: 1281px)' fetchpriority='high' /><link rel='preload' as='image' type='image/avif' href='/img/电脑2-1280.avif' media='(min-width: 721px) and (max-width: 1280px)' fetchpriority='high' /><link rel='preload' as='image' type='image/avif' href='/img/手机1-1080.avif' media='(min-width: 481px) and (max-width: 720px)' fetchpriority='high' /><link rel='preload' as='image' type='image/avif' href='/img/手机1-720.avif' media='(max-width: 480px)' fetchpriority='high' /><link href='/plugins/theme.min.css?v=20261218-2' rel='stylesheet' /><script src='/plugins/Theme.min.js?v=20261218-2' defer></script>"
 }
